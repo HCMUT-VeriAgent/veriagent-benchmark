@@ -1,0 +1,61 @@
+Taxonomy,Level,Category,GT,TP,FP,FN,Precision,Recall,F1
+defi_owasp,challenge,reentrancy,2,1,2,1,0.3333,0.5000,0.4000
+defi_owasp,challenge,access_control,4,0,1,4,0.0000,0.0000,0.0000
+defi_owasp,challenge,oracle_manipulation,5,0,0,5,0.0000,0.0000,0.0000
+defi_owasp,challenge,accounting_logic,4,0,0,4,0.0000,0.0000,0.0000
+defi_owasp,challenge,upgradeability_storage,1,0,0,1,0.0000,0.0000,0.0000
+defi_owasp,challenge,denial_of_service,1,0,0,1,0.0000,0.0000,0.0000
+defi_owasp,challenge,front_running,0,0,0,0,0.0000,0.0000,0.0000
+defi_owasp,challenge,bad_randomness,0,0,4,0,0.0000,0.0000,0.0000
+defi_owasp,challenge,calldata_validation,1,0,0,1,0.0000,0.0000,0.0000
+defi_owasp,challenge,unchecked_calls,0,0,0,0,0.0000,0.0000,0.0000
+defi_owasp,challenge,OVERALL (Micro),18,1,7,17,0.1250,0.0556,0.0769
+defi_owasp,challenge,OVERALL (Macro),18,1,7,17,0.0476,0.0714,0.0571
+defi_owasp,file,reentrancy,2,1,2,1,0.3333,0.5000,0.4000
+defi_owasp,file,access_control,6,0,1,6,0.0000,0.0000,0.0000
+defi_owasp,file,oracle_manipulation,6,0,0,6,0.0000,0.0000,0.0000
+defi_owasp,file,accounting_logic,4,0,0,4,0.0000,0.0000,0.0000
+defi_owasp,file,upgradeability_storage,2,0,0,2,0.0000,0.0000,0.0000
+defi_owasp,file,denial_of_service,1,0,0,1,0.0000,0.0000,0.0000
+defi_owasp,file,front_running,0,0,0,0,0.0000,0.0000,0.0000
+defi_owasp,file,bad_randomness,0,0,4,0,0.0000,0.0000,0.0000
+defi_owasp,file,calldata_validation,1,0,0,1,0.0000,0.0000,0.0000
+defi_owasp,file,unchecked_calls,0,0,0,0,0.0000,0.0000,0.0000
+defi_owasp,file,OVERALL (Micro),22,1,7,21,0.1250,0.0455,0.0667
+defi_owasp,file,OVERALL (Macro),22,1,7,21,0.0476,0.0714,0.0571
+defi_owasp,function,reentrancy,2,0,3,2,0.0000,0.0000,0.0000
+defi_owasp,function,access_control,6,0,1,6,0.0000,0.0000,0.0000
+defi_owasp,function,oracle_manipulation,6,0,0,6,0.0000,0.0000,0.0000
+defi_owasp,function,accounting_logic,4,0,0,4,0.0000,0.0000,0.0000
+defi_owasp,function,upgradeability_storage,2,0,0,2,0.0000,0.0000,0.0000
+defi_owasp,function,denial_of_service,1,0,0,1,0.0000,0.0000,0.0000
+defi_owasp,function,front_running,0,0,0,0,0.0000,0.0000,0.0000
+defi_owasp,function,bad_randomness,0,0,5,0,0.0000,0.0000,0.0000
+defi_owasp,function,calldata_validation,1,0,0,1,0.0000,0.0000,0.0000
+defi_owasp,function,unchecked_calls,0,0,0,0,0.0000,0.0000,0.0000
+defi_owasp,function,OVERALL (Micro),22,0,9,22,0.0000,0.0000,0.0000
+defi_owasp,function,OVERALL (Macro),22,0,9,22,0.0000,0.0000,0.0000
+dasp10,challenge,access_control,7,0,1,7,0.0000,0.0000,0.0000
+dasp10,challenge,arithmetic,1,0,0,1,0.0000,0.0000,0.0000
+dasp10,challenge,bad_randomness,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,challenge,denial_of_service,1,0,0,1,0.0000,0.0000,0.0000
+dasp10,challenge,front_running,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,challenge,reentrancy,2,1,2,1,0.3333,0.5000,0.4000
+dasp10,challenge,short_addresses,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,challenge,time_manipulation,0,0,4,0,0.0000,0.0000,0.0000
+dasp10,challenge,unchecked_low_level_calls,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,challenge,other,7,0,0,7,0.0000,0.0000,0.0000
+dasp10,challenge,OVERALL (Micro),18,1,7,17,0.1250,0.0556,0.0769
+dasp10,challenge,OVERALL (Macro),18,1,7,17,0.0667,0.1000,0.0800
+dasp10,function,access_control,10,0,1,10,0.0000,0.0000,0.0000
+dasp10,function,arithmetic,1,0,0,1,0.0000,0.0000,0.0000
+dasp10,function,bad_randomness,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,function,denial_of_service,1,0,0,1,0.0000,0.0000,0.0000
+dasp10,function,front_running,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,function,reentrancy,2,0,3,2,0.0000,0.0000,0.0000
+dasp10,function,short_addresses,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,function,time_manipulation,0,0,5,0,0.0000,0.0000,0.0000
+dasp10,function,unchecked_low_level_calls,0,0,0,0,0.0000,0.0000,0.0000
+dasp10,function,other,8,0,0,8,0.0000,0.0000,0.0000
+dasp10,function,OVERALL (Micro),22,0,9,22,0.0000,0.0000,0.0000
+dasp10,function,OVERALL (Macro),22,0,9,22,0.0000,0.0000,0.0000

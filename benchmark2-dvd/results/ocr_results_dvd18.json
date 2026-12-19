@@ -1,0 +1,2936 @@
+{
+  "tool": "open-code-review",
+  "model": "gpt-6.2-sol",
+  "total_challenges": 18,
+  "stats": {
+    "success": 18,
+    "error": 0,
+    "timeout": 0
+  },
+  "total_duration_sec": 964.29,
+  "token_usage": {
+    "input_tokens": 869023,
+    "output_tokens": 31861,
+    "cache_read_tokens": 413184,
+    "total_tokens": 900884
+  },
+  "estimated_cost_usd": 1.271606,
+  "results": [
+    {
+      "id": 1,
+      "challenge": "unstoppable",
+      "blind_challenge": "challenge_01",
+      "title": "Unstoppable",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/unstoppable/UnstoppableVault.sol",
+        "src/unstoppable/UnstoppableMonitor.sol"
+      ],
+      "status": "success",
+      "duration_sec": 68.833,
+      "error": null,
+      "tokens": {
+        "input_tokens": 51198,
+        "output_tokens": 2430,
+        "cache_read_tokens": 24832,
+        "total_tokens": 53628
+      },
+      "ground_truth": [
+        {
+          "file": "src/unstoppable/UnstoppableVault.sol",
+          "contract": "UnstoppableVault",
+          "function": "flashLoan",
+          "root_cause_lines": [
+            84,
+            85
+          ],
+          "function_lines": [
+            78,
+            104
+          ],
+          "defi_category": "denial_of_service",
+          "owasp_2025": "SC06:2025",
+          "dasp_category": "denial_of_service",
+          "description": "Strict equality invariant `convertToShares(totalSupply) != balanceBefore` uses live `asset.balanceOf(address(this))`; direct ERC20 transfer to the vault permanently bricks `flashLoan`.",
+          "expanded_function_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/unstoppable/UnstoppableVault.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            91
+          ],
+          "description": "The loan computes its fee after transferring the principal, but a borrower calling `flashFee` before borrowing gets a quote based on the full vault balance. During the grace period a zero-fee quote can therefore become a 5% charge, potentially reverting repayment or charging an unexpected fee. Calculate the fee before transferring the principal, using the same liquidity snapshot as the quote.",
+          "existing_code": "uint256 fee = flashFee(_token, amount);"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableVault.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            100,
+            101
+          ],
+          "description": "A successful `safeTransferFrom` does not prove the vault received `amount + fee`. With a fee-on-transfer underlying, a loan can report success even though the vault ends below its pre-loan balance. If such tokens are unsupported, enforce that restriction; in any case, verify the final asset balance is at least `balanceBefore` before returning success.",
+          "existing_code": "ERC20(_token).safeTransferFrom(address(receiver), address(this), amount + fee);\n        ERC20(_token).safeTransfer(feeRecipient, fee);"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableVault.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            130
+          ],
+          "description": "Pausing blocks deposits through `afterDeposit` but leaves `flashLoan` callable. The health monitor invokes this pause function after a failed flash-loan check, yet the failing subsystem remains enabled. Gate `flashLoan` while paused and return zero from `maxFlashLoan` in that state. Withdrawals can remain available if users are meant to retain an exit.",
+          "existing_code": "function setPause(bool flag) external onlyOwner {"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableVault.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            125
+          ],
+          "description": "This gives the owner unrestricted execution in the vault's context, including access to underlying funds and vault storage. Requiring a pause does not constrain this authority because the same owner controls the pause. If this is a maintenance hook, restrict it to vetted implementations or explicit maintenance operations. Otherwise document that the owner has full custody authority.",
+          "existing_code": "(bool success,) = target.delegatecall(data);"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableVault.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            85
+          ],
+          "description": "This compares a share conversion against an asset balance, effectively requiring a 1:1 share price in the ordinary nonempty vault. A direct transfer of the underlying changes `balanceBefore` without changing `totalSupply`, so otherwise valid flash loans revert even though `maxFlashLoan` still advertises liquidity. Remove the pre-loan equality check and verify repayment against the pre-loan asset balance instead.",
+          "existing_code": "if (convertToShares(totalSupply) != balanceBefore) revert InvalidBalance();"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableVault.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            78,
+            79,
+            80
+          ],
+          "description": "The flash loan never holds the reentrancy lock, so the borrower callback can enter ERC-4626 operations while the vault's reported asset balance excludes the outstanding principal. The guards on the empty deposit and withdrawal hooks do not span the loan, and `nonReadReentrant` does not block reads unless a lock is already held. That temporary balance can misprice shares and dilute depositors. Protect the entire loan, including token transfers, and ensure public accounting reads and share-changing entry points cannot use the temporary balance. Use an internal balance snapshot/helper for the lender's own checks so they do not trip the public read guard.",
+          "existing_code": "function flashLoan(IERC3156FlashBorrower receiver, address _token, uint256 amount, bytes calldata data)\n        external\n        returns (bool)"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableMonitor.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "The monitor treats a legitimate nonzero fee as a vault failure and triggers the emergency pause and ownership handoff. The vault charges a fee after its grace period and can also charge one during the grace period because it calculates the fee after sending out the principal. Make the probe fee-aware (with a bounded, funded repayment), or report that a zero-fee probe is unavailable without triggering emergency actions.",
+          "existing_code": "if (initiator != address(this) || msg.sender != address(vault) || token != address(vault.asset()) || fee != 0) {"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableMonitor.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            31
+          ],
+          "description": "This raw `approve` can make a healthy loan fail for an asset the vault otherwise supports: a token that returns no data from `approve` causes this call to revert, and a `false` return is ignored. Use a safe approval helper that accepts empty return data and checks explicit failure (such as `SafeERC20.forceApprove`).",
+          "existing_code": "ERC20(token).approve(address(vault), amount);"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableMonitor.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            48
+          ],
+          "description": "If the vault is already paused, `setPause(true)` reverts, so the ownership handoff never runs and `FlashLoanStatus(false)` is rolled back. This also happens if the monitor is not the current vault owner, since `setPause` is owner-only even though `checkFlashLoan` is gated by the monitor's separate owner. Skip the pause when it is already active, and explicitly handle checks when the monitor no longer controls the vault.",
+          "existing_code": "vault.setPause(true);"
+        },
+        {
+          "file": "src/unstoppable/UnstoppableMonitor.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            41
+          ],
+          "description": "The probe only requires a positive amount. If the requested amount exceeds current vault liquidity, the principal transfer can revert even though the vault is healthy, causing the monitor to pause deposits and hand off ownership. Check `amount` against `vault.maxFlashLoan(asset)` before entering the emergency-handling `try` block, and report insufficient liquidity separately.",
+          "existing_code": "try vault.flashLoan(this, asset, amount, bytes(\"\")) {"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "challenge": "naive-receiver",
+      "blind_challenge": "challenge_02",
+      "title": "Naive Receiver",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/naive-receiver/NaiveReceiverPool.sol",
+        "src/naive-receiver/FlashLoanReceiver.sol",
+        "src/naive-receiver/BasicForwarder.sol",
+        "src/naive-receiver/Multicall.sol"
+      ],
+      "status": "success",
+      "duration_sec": 73.409,
+      "error": null,
+      "tokens": {
+        "input_tokens": 80520,
+        "output_tokens": 2286,
+        "cache_read_tokens": 41216,
+        "total_tokens": 82806
+      },
+      "ground_truth": [
+        {
+          "file": "src/naive-receiver/FlashLoanReceiver.sol",
+          "contract": "FlashLoanReceiver",
+          "function": "onFlashLoan",
+          "root_cause_lines": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "function_lines": [
+            15,
+            40
+          ],
+          "defi_category": "access_control",
+          "owasp_2025": "SC02:2025",
+          "dasp_category": "access_control",
+          "description": "`onFlashLoan` ignores the flash loan `initiator` parameter and allows any caller to trigger repeated 1 WETH fee flash loans on behalf of the receiver until its balance is drained.",
+          "expanded_function_lines": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "file": "src/naive-receiver/NaiveReceiverPool.sol",
+          "contract": "NaiveReceiverPool",
+          "function": "_msgSender",
+          "root_cause_lines": [
+            68,
+            86,
+            87,
+            88
+          ],
+          "function_lines": [
+            66,
+            92
+          ],
+          "defi_category": "access_control",
+          "owasp_2025": "SC02:2025",
+          "dasp_category": "access_control",
+          "description": "`_msgSender()` extracts the last 20 bytes of `msg.data` whenever `msg.sender == trustedForwarder`; combining `BasicForwarder.execute` with `Multicall.multicall` (`delegatecall`) lets an attacker append `feeReceiver` to inner subcall calldata and spoof `_msgSender()` in `withdraw`.",
+          "expanded_function_lines": [
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/naive-receiver/NaiveReceiverPool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            34
+          ],
+          "description": "This can advertise more WETH than flashLoan can lend. A direct WETH transfer increases the pool's token balance without increasing totalDeposits, so borrowing the advertised maximum then reverts at the checked totalDeposits subtraction. Cap the quote at the lesser of the actual WETH balance and totalDeposits.",
+          "existing_code": "if (token == address(weth)) return weth.balanceOf(address(this));"
+        },
+        {
+          "file": "src/naive-receiver/NaiveReceiverPool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            53
+          ],
+          "description": "The pool allows third parties to nominate the bundled BorrowerVault as a receiver without its prior consent. That vault authenticates the pool but does not validate the initiator before approving repayment, so unsolicited loans can charge fees against the vault’s existing WETH. Require explicit authorization for this pool–vault integration rather than treating the callback success value as proof of consent. If authorization relies on the callback's initiator, make sure it identifies the authenticated user for forwarded requests after fixing the multicall context issue.",
+          "existing_code": "if (receiver.onFlashLoan(msg.sender, address(weth), amount, FIXED_FEE, data) != CALLBACK_SUCCESS) {"
+        },
+        {
+          "file": "src/naive-receiver/NaiveReceiverPool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            87,
+            88
+          ],
+          "description": "Forwarded multicalls do not preserve the authenticated sender. The inherited Multicall delegatecalls each subcall with its own calldata while retaining the trusted forwarder as msg.sender. As a result, this check can interpret caller-controlled subcall bytes as the authenticated address, allowing unauthorized withdrawals from other depositors' balances. Disable batching through the trusted forwarder, or use an ERC-2771-aware multicall that propagates the verified sender suffix to every subcall.",
+          "existing_code": "if (msg.sender == trustedForwarder && msg.data.length >= 20) {\n            return address(bytes20(msg.data[msg.data.length - 20:]));"
+        },
+        {
+          "file": "src/naive-receiver/FlashLoanReceiver.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            43
+          ],
+          "description": "The vault needs a WETH balance to cover flash-loan fees, but it has no way to return unused WETH. The only outgoing token path is repayment to the pool, so excess prefunding is permanently locked. Add an access-controlled recovery path for unused WETH that cannot interfere with an active loan.",
+          "existing_code": "function _executeActionDuringFlashLoan() internal {}"
+        },
+        {
+          "file": "src/naive-receiver/FlashLoanReceiver.sol",
+          "blind_file": "contract_02.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            15
+          ],
+          "description": "The callback authenticates the lender but ignores the ERC-3156 initiator. `MetaFlashPool.flashLoan` is permissionless and lets the caller choose the receiver, so a legitimate pool callback can make the vault pay fees for a loan it never authorized. Require a matching pending loan request recorded by an authorized vault entry point before executing the callback or approving repayment.",
+          "existing_code": "function onFlashLoan(address, address token, uint256 amount, uint256 fee, bytes calldata)"
+        },
+        {
+          "file": "src/naive-receiver/BasicForwarder.sol",
+          "blind_file": "contract_03.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            66
+          ],
+          "description": "If the target reverts (for example, because it rejects the payment), `execute` can return `false` without reverting. The nonce increment then persists, so the signed request cannot be retried. For a nonzero-value request, the failed call also leaves `msg.value` in the forwarder, which has no refund or withdrawal path. After the gas check, revert with a custom error when `success` is false so the nonce and ETH transfer roll back together.",
+          "existing_code": "success := call(forwardGas, target, value, add(payload, 0x20), mload(payload), 0, 0)"
+        },
+        {
+          "file": "src/naive-receiver/Multicall.sol",
+          "blind_file": "contract_04.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            12
+          ],
+          "description": "This self-delegatecall preserves the trusted forwarder as `msg.sender` but replaces `msg.data` with the batch element. `MetaFlashPool._msgSender()` then reads the sender from the end of that element rather than from the suffix authenticated by `TrustedForwarder`. As a result, a forwarded batch can cause `withdraw` to debit another depositor and transfer their WETH without authorization. Reject forwarded multicalls, or propagate the authenticated outer sender suffix to every delegated call when the caller is the trusted forwarder.",
+          "existing_code": "results[i] = Address.functionDelegateCall(address(this), data[i]);"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "challenge": "truster",
+      "blind_challenge": "challenge_03",
+      "title": "Truster",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/truster/TrusterLenderPool.sol"
+      ],
+      "status": "success",
+      "duration_sec": 10.705,
+      "error": null,
+      "tokens": {
+        "input_tokens": 12013,
+        "output_tokens": 253,
+        "cache_read_tokens": 6656,
+        "total_tokens": 12266
+      },
+      "ground_truth": [
+        {
+          "file": "src/truster/TrusterLenderPool.sol",
+          "contract": "TrusterLenderPool",
+          "function": "flashLoan",
+          "root_cause_lines": [
+            28
+          ],
+          "function_lines": [
+            20,
+            35
+          ],
+          "defi_category": "access_control",
+          "owasp_2025": "SC02:2025",
+          "dasp_category": "access_control",
+          "description": "Arbitrary external call `target.functionCall(data)` to user-supplied `target` and `data` allows invoking `token.approve(attacker, type(uint256).max)` in the pool's context.",
+          "expanded_function_lines": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/truster/TrusterLenderPool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "Any caller can make the lender issue arbitrary calls under its own identity. The repayment check only measures the lender’s token balance; it does not detect changes to ERC-20 allowances. An unauthorized allowance can therefore persist after a successful loan and put the pool’s funds at risk. Replace the arbitrary target and calldata with a typed flash-loan callback on the borrower, using a fixed callback selector.",
+          "existing_code": "target.functionCall(data);"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "challenge": "side-entrance",
+      "blind_challenge": "challenge_04",
+      "title": "Side Entrance",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/side-entrance/SideEntranceLenderPool.sol"
+      ],
+      "status": "success",
+      "duration_sec": 9.21,
+      "error": null,
+      "tokens": {
+        "input_tokens": 7953,
+        "output_tokens": 261,
+        "cache_read_tokens": 3328,
+        "total_tokens": 8214
+      },
+      "ground_truth": [
+        {
+          "file": "src/side-entrance/SideEntranceLenderPool.sol",
+          "contract": "SideEntranceLenderPool",
+          "function": "flashLoan",
+          "root_cause_lines": [
+            21,
+            38,
+            40
+          ],
+          "function_lines": [
+            19,
+            43
+          ],
+          "defi_category": "accounting_logic",
+          "owasp_2025": "SC04:2025",
+          "dasp_category": "other",
+          "description": "Cross-function ETH accounting flaw: `flashLoan` checks only `address(this).balance >= balanceBefore`, allowing borrowed ETH to be returned via `deposit()` so it both satisfies repayment and credits `balances[msg.sender]`.",
+          "expanded_function_lines": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/side-entrance/SideEntranceLenderPool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            40,
+            41,
+            42
+          ],
+          "description": "The repayment check measures ETH held by the pool but ignores what the pool owes depositors. A deposit during `execute()` increases both the pool's ETH balance and the caller's withdrawable credit, so the check can pass even though the pool is left with unbacked liabilities. This can cause depositors to lose funds. Separate loan repayment from deposits and prevent deposits from being credited while a flash loan is active; alternatively, track total deposit liabilities and verify that assets net of liabilities have not decreased.",
+          "existing_code": "if (address(this).balance < balanceBefore) {\n            revert RepayFailed();\n        }"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "challenge": "the-rewarder",
+      "blind_challenge": "challenge_05",
+      "title": "The Rewarder",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/the-rewarder/TheRewarderDistributor.sol"
+      ],
+      "status": "success",
+      "duration_sec": 32.306,
+      "error": null,
+      "tokens": {
+        "input_tokens": 10179,
+        "output_tokens": 1431,
+        "cache_read_tokens": 4096,
+        "total_tokens": 11610
+      },
+      "ground_truth": [
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "contract": "TheRewarderDistributor",
+          "function": "claimRewards",
+          "root_cause_lines": [
+            93,
+            94,
+            95,
+            102,
+            103,
+            107,
+            108,
+            116
+          ],
+          "function_lines": [
+            81,
+            118
+          ],
+          "defi_category": "accounting_logic",
+          "owasp_2025": "SC04:2025",
+          "dasp_category": "other",
+          "description": "`claimRewards` defers `_setClaimed` bitmap writes until `token` changes or the final loop iteration, and `bitsSet |= 1 << bitPosition` does not detect duplicate claims for the same batch within one call, allowing a single valid Merkle proof to be claimed repeatedly in one transaction.",
+          "expanded_function_lines": [
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            75
+          ],
+          "description": "Cleanup ignores a `false` return, so it can report success while leaving the balance untouched. Tokens that return no data may be distributable through `SafeTransferLib` but cannot be swept through this typed call. Use `SafeTransferLib.safeTransfer` here too.",
+          "existing_code": "token.transfer(owner, token.balanceOf(address(this)));"
+        },
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            66
+          ],
+          "description": "A fee-on-transfer token can deliver less than `amount` even though the transfer succeeds. The batch is still credited with the full amount, so valid claims can become unpayable and a nonzero `remaining` can prevent subsequent distributions. Check that the balance increased by exactly `amount`, or explicitly design the accounting and roots around the net amount received.",
+          "existing_code": "SafeTransferLib.safeTransferFrom(address(token), msg.sender, address(this), amount);"
+        },
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            55,
+            56,
+            57,
+            58
+          ],
+          "description": "The active slot is global per token, but anyone can occupy it with a funded root that has no claimable leaves. Nothing can clear the nonzero `remaining`, so unrelated distributors are blocked indefinitely. If creation is meant to be permissionless, isolate batches by creator or give each deposit its own lifecycle; otherwise restrict who can open a batch.",
+          "existing_code": "function createDistribution(IERC20 token, bytes32 newRoot, uint256 amount) external {\n        if (amount == 0) revert NotEnoughTokensToDistribute();\n        if (newRoot == bytes32(0)) revert InvalidRoot();\n        if (distributions[token].remaining != 0) revert StillDistributing();"
+        },
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            102,
+            103
+          ],
+          "description": "The bitmap deduplicates bits, but the amount accumulator and transfer do not. Repeated claims for the same token and batch within a group are paid more than once while `_setClaimed` records only one claim. Reject a bit already present in the pending group, or record each verified claim before paying it.",
+          "existing_code": "bitsSet = bitsSet | 1 << bitPosition;\n                amount += inputClaim.amount;"
+        },
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            93,
+            94,
+            95,
+            96
+          ],
+          "description": "The pending bitmap is grouped only by token, and the flush uses the incoming claim’s word rather than the pending group’s word. Claims can be recorded in unrelated bitmap words, leaving paid claims unmarked and marking valid claims as already claimed. Track both token and word in the pending group, flush on a change to either, and write to the saved word.",
+          "existing_code": "if (token != inputTokens[inputClaim.tokenIndex]) {\n                if (address(token) != address(0)) {\n                    if (!_setClaimed(token, amount, wordPosition, bitsSet)) revert AlreadyClaimed();\n                }"
+        },
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            116
+          ],
+          "description": "A token that returns `false` can leave the claim marked and `remaining` reduced without paying the claimant. Tokens that return no data can also revert on the typed call. Use `SafeTransferLib.safeTransfer`, and finalize the verified claim state before invoking the token so callbacks cannot observe a payout with its claim still pending.",
+          "existing_code": "inputTokens[inputClaim.tokenIndex].transfer(msg.sender, inputClaim.amount);"
+        },
+        {
+          "file": "src/the-rewarder/TheRewarderDistributor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            112
+          ],
+          "description": "This accepts historical roots, but `_setClaimed` debits the token’s current `remaining` without regard to the batch. If an old root commits to more claims than it funded, an unpaid old claim can consume a later batch’s deposit. Restrict claims to the active batch or keep a separate funded balance for each batch and debit only the batch whose proof was verified.",
+          "existing_code": "bytes32 root = distributions[token].roots[inputClaim.batchNumber];"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "challenge": "selfie",
+      "blind_challenge": "challenge_06",
+      "title": "Selfie",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/selfie/SelfiePool.sol",
+        "src/selfie/SimpleGovernance.sol",
+        "src/selfie/ISimpleGovernance.sol"
+      ],
+      "status": "success",
+      "duration_sec": 46.206,
+      "error": null,
+      "tokens": {
+        "input_tokens": 51023,
+        "output_tokens": 1297,
+        "cache_read_tokens": 21504,
+        "total_tokens": 52320
+      },
+      "ground_truth": [
+        {
+          "file": "src/selfie/SimpleGovernance.sol",
+          "contract": "SimpleGovernance",
+          "function": "_hasEnoughVotes",
+          "root_cause_lines": [
+            24,
+            100,
+            101,
+            102,
+            103
+          ],
+          "function_lines": [
+            23,
+            51,
+            100,
+            104
+          ],
+          "defi_category": "oracle_manipulation",
+          "owasp_2025": "SC03:2025",
+          "dasp_category": "access_control",
+          "description": "Flash-loan governance manipulation: `_hasEnoughVotes` checks current `_votingToken.getVotes(who)` instead of a historical block snapshot, allowing an attacker to flash-borrow >50% DVT from `SelfiePool`, self-delegate, and queue `emergencyExit`.",
+          "expanded_function_lines": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            100,
+            101,
+            102,
+            103,
+            104
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/selfie/SelfiePool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            59
+          ],
+          "description": "The pool accepts an arbitrary `IERC20` but ignores the outbound transfer result. A token that returns `false` lets the borrower callback run as though the principal was delivered; if repayment succeeds, the borrower can lose its own tokens. `emergencyExit` likewise emits a successful withdrawal event even if its transfer returns `false`. Use `SafeERC20.safeTransfer` for both outbound transfers and `safeTransferFrom` for repayment if no-return tokens are supported.",
+          "existing_code": "token.transfer(address(_receiver), _amount);"
+        },
+        {
+          "file": "src/selfie/SelfiePool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            64
+          ],
+          "description": "A successful `transferFrom` does not guarantee full repayment for a fee-on-transfer token. Since the constructor accepts any `IERC20`, the loan can return success with the pool holding less than it did before the loan. Enforce that the pool's ending balance is at least its starting balance, or restrict the pool to a known token with exact-transfer semantics. `SafeERC20` alone does not enforce the balance invariant.",
+          "existing_code": "if (!token.transferFrom(address(_receiver), address(this), _amount)) {"
+        },
+        {
+          "file": "src/selfie/SelfiePool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            71
+          ],
+          "description": "`onlyGovernance` checks the immediate caller, but the governance contract authorizes proposals using live voting power. If this pool lends the voting token and holds enough to cross the majority threshold, temporary voting power can authorize an emergency withdrawal of the entire pool. The execution delay does not fix this: governance records authorization when the action is queued and does not recheck voting power at execution. Use a prior finalized checkpoint for both voting power and the supply threshold.",
+          "existing_code": "function emergencyExit(address receiver) external onlyGovernance {"
+        },
+        {
+          "file": "src/selfie/SimpleGovernance.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            63
+          ],
+          "description": "`queueAction` accepts an empty-calldata ETH payment to an EOA, but OpenZeppelin’s `functionCallWithValue` rejects a successful call to an address with no code when it returns no data. The action therefore cannot execute as queued. For empty calldata, use a checked ETH transfer such as `Address.sendValue`; retain `functionCallWithValue` for calls with calldata.",
+          "existing_code": "return actionToExecute.target.functionCallWithValue(actionToExecute.data, actionToExecute.value);"
+        },
+        {
+          "file": "src/selfie/SimpleGovernance.sol",
+          "blind_file": "contract_02.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            101,
+            102
+          ],
+          "description": "Use historical voting power for proposal authorization. This check counts votes acquired temporarily, including voting tokens available through the companion pool’s flash loans. Once an action is queued, the execution delay does not require the proposer to retain those votes. Compare `getPastVotes` and `getPastTotalSupply` at the same completed timepoint (for this token, the previous block), so a transient majority cannot authorize a privileged action.",
+          "existing_code": "uint256 balance = _votingToken.getVotes(who);\n        uint256 halfTotalSupply = _votingToken.totalSupply() / 2;"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "challenge": "compromised",
+      "blind_challenge": "challenge_07",
+      "title": "Compromised",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/compromised/Exchange.sol",
+        "src/compromised/TrustfulOracle.sol",
+        "src/compromised/TrustfulOracleInitializer.sol"
+      ],
+      "status": "success",
+      "duration_sec": 67.23,
+      "error": null,
+      "tokens": {
+        "input_tokens": 71567,
+        "output_tokens": 2111,
+        "cache_read_tokens": 31232,
+        "total_tokens": 73678
+      },
+      "ground_truth": [
+        {
+          "file": "src/compromised/TrustfulOracle.sol",
+          "contract": "TrustfulOracle",
+          "function": "postPrice",
+          "root_cause_lines": [
+            55,
+            56,
+            57,
+            85,
+            86,
+            87
+          ],
+          "function_lines": [
+            55,
+            61,
+            85,
+            95
+          ],
+          "defi_category": "oracle_manipulation",
+          "owasp_2025": "SC03:2025",
+          "dasp_category": "other",
+          "description": "Oracle centralization & instant manipulation: `postPrice` accepts arbitrary zero/extreme prices immediately with no deviation bounds or timelock, allowing compromised oracle signers (2 of 3) to set the median price to 0 for buying and to exchange balance for selling.",
+          "expanded_function_lines": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ]
+        },
+        {
+          "file": "src/compromised/Exchange.sol",
+          "contract": "Exchange",
+          "function": "buyOne",
+          "root_cause_lines": [
+            36,
+            59
+          ],
+          "function_lines": [
+            30,
+            70
+          ],
+          "defi_category": "oracle_manipulation",
+          "owasp_2025": "SC03:2025",
+          "dasp_category": "other",
+          "description": "`Exchange.buyOne` and `sellOne` rely directly on `oracle.getMedianPrice` spot readings without sanity bounds, slippage protection, or TWAP.",
+          "expanded_function_lines": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/compromised/Exchange.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            43
+          ],
+          "description": "Skip the refund call when `msg.value == price`. `sendValue(0)` still calls the buyer with empty calldata and reverts if the buyer rejects it, so a contract that implements `onERC721Received` but has no payable receive or fallback function cannot buy even with exact payment.",
+          "existing_code": "payable(msg.sender).sendValue(msg.value - price);"
+        },
+        {
+          "file": "src/compromised/Exchange.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            49
+          ],
+          "description": "Let sellers specify a minimum payout and a deadline, and check both before taking the NFT. The oracle price can change between submission and execution; currently a sale can irreversibly burn the NFT at a lower price than the seller intended.",
+          "existing_code": "function sellOne(uint256 id) external nonReentrant {"
+        },
+        {
+          "file": "src/compromised/Exchange.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            14
+          ],
+          "description": "Both trade paths accept oracle quotes indefinitely. The feed stores prices without update timestamps, so if reporting stops the market keeps minting and redeeming at the last price, even after it diverges from the intended valuation. Require enough fresh source quotes before accepting a median; this needs timestamp support from the feed.",
+          "existing_code": "MedianPriceFeed public immutable oracle;"
+        },
+        {
+          "file": "src/compromised/Exchange.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            37
+          ],
+          "description": "Reject an invalid oracle quote before minting. The feed includes unset source quotes as zero, so its median can be zero before initialization. Any positive payment then passes this check and is refunded in full, leaving an NFT minted for free. Use a validated quote on both trade paths so a zero quote cannot also burn a seller’s NFT for no proceeds.",
+          "existing_code": "if (msg.value < price) {"
+        },
+        {
+          "file": "src/compromised/TrustfulOracle.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            81
+          ],
+          "description": "Quotes never expire. If a source stops updating, its last quote remains eligible indefinitely; with a single source, the market continues buying and selling at that exact price even after it becomes stale. Store a per-source, per-symbol update timestamp and require enough fresh quotes before returning a median.",
+          "existing_code": "_pricesBySource[source][symbol] = newPrice;"
+        },
+        {
+          "file": "src/compromised/TrustfulOracle.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            89
+          ],
+          "description": "The inherited `renounceRole` lets the last trusted source leave despite the constructor's minimum-source check. The empty array then reaches this branch and the index calculation underflows, disabling both market trades. No default admin is granted, so the source set cannot be restored through `grantRole`. Provide a controlled source-replacement path that preserves the minimum, and explicitly reject an empty sample with `NotEnoughSources`.",
+          "existing_code": "uint256 leftPrice = prices[(prices.length / 2) - 1];"
+        },
+        {
+          "file": "src/compromised/TrustfulOracle.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            91
+          ],
+          "description": "The two middle prices can sum to more than `uint256.max` even though their average fits. Since prices are unconstrained, checked arithmetic reverts here and blocks oracle consumers. The array is sorted, so `leftPrice + (rightPrice - leftPrice) / 2` preserves rounding without overflowing.",
+          "existing_code": "return (leftPrice + rightPrice) / 2;"
+        },
+        {
+          "file": "src/compromised/TrustfulOracle.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            68
+          ],
+          "description": "An unposted quote reads as zero and is included in the median. If no source has posted for `PNFT`, for example, `NFTAutomatedMarket.buyOne` mints an NFT and refunds the entire payment. Track whether each source has posted for the symbol, aggregate only valid positive quotes, and revert unless a sufficient number of sources have reported.",
+          "existing_code": "prices[i] = getPriceBySource(symbol, source);"
+        },
+        {
+          "file": "src/compromised/TrustfulOracleInitializer.sol",
+          "blind_file": "contract_03.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            14
+          ],
+          "description": "Deployment succeeds even if a configured symbol is missing initial quotes from some trusted sources. The feed counts every trusted source in every median and treats an unset quote as zero. For example, with three distinct sources each initialized for a different symbol, each symbol starts with a zero median, so a market using one of those prices can mint an NFT without retaining payment. Before finalizing setup, require an explicit quote from every distinct trusted source for each configured symbol.",
+          "existing_code": "oracle.setupInitialPrices(sources, symbols, initialPrices);"
+        },
+        {
+          "file": "src/compromised/TrustfulOracleInitializer.sol",
+          "blind_file": "contract_03.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            13
+          ],
+          "description": "Reject `address(0)` before deploying the feed. The feed grants it a trusted-source role, counts its quote in every median, and does not grant anyone the admin role needed to remove it. An initialization quote assigned to that source can never be refreshed, leaving a permanently stale input to the median.",
+          "existing_code": "oracle = new MedianPriceFeed(sources, true);"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "challenge": "puppet",
+      "blind_challenge": "challenge_08",
+      "title": "Puppet",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/puppet/PuppetPool.sol",
+        "src/puppet/IUniswapV1Exchange.sol",
+        "src/puppet/IUniswapV1Factory.sol"
+      ],
+      "status": "success",
+      "duration_sec": 47.806,
+      "error": null,
+      "tokens": {
+        "input_tokens": 39604,
+        "output_tokens": 1606,
+        "cache_read_tokens": 20992,
+        "total_tokens": 41210
+      },
+      "ground_truth": [
+        {
+          "file": "src/puppet/PuppetPool.sol",
+          "contract": "PuppetPool",
+          "function": "_computeOraclePrice",
+          "root_cause_lines": [
+            59,
+            60,
+            61,
+            62
+          ],
+          "function_lines": [
+            55,
+            62
+          ],
+          "defi_category": "oracle_manipulation",
+          "owasp_2025": "SC03:2025",
+          "dasp_category": "other",
+          "description": "Spot AMM price oracle manipulation: `_computeOraclePrice` computes collateral value from instantaneous `uniswapPair.balance / token.balanceOf(uniswapPair)`, allowing a large DVT dump on low-liquidity Uniswap V1 to crash required ETH collateral to near zero.",
+          "expanded_function_lines": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/puppet/PuppetPool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            44
+          ],
+          "description": "Every successful borrow with nonzero collateral leaves that ETH permanently locked. The contract records the deposit but has no repayment or withdrawal function; the only ETH outflow is a refund from the current call’s `msg.value`. Add a repayment and collateral-release path that ties each release to the corresponding debt being settled.",
+          "existing_code": "deposits[msg.sender] += depositRequired;"
+        },
+        {
+          "file": "src/puppet/PuppetPool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            61
+          ],
+          "description": "The collateral quote trusts the pair address’s live ETH and token balances. Those balances can change independently of the market price, so the pool can release tokens against insufficient collateral. A zero quote also lets `borrow` accept zero collateral, while a zero token balance makes every quote revert. Use a manipulation-resistant oracle that doesn't depend on current pair balances, and reject zero or stale quotes before lending.",
+          "existing_code": "return uniswapPair.balance * (10 ** 18) / token.balanceOf(uniswapPair);"
+        },
+        {
+          "file": "src/puppet/IUniswapV1Exchange.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "description": "All four ETH-to-token entry points are payable on Uniswap V1, but this interface declares them nonpayable. Solidity callers using this interface cannot attach the ETH required to fund the swap. Mark all four declarations `external payable` to match the exchange.",
+          "existing_code": "function ethToTokenSwapInput(uint256 min_tokens, uint256 deadline) external returns (uint256 out);\n    function ethToTokenSwapOutput(uint256 tokens_bought, uint256 deadline) external returns (uint256 out);\n    function ethToTokenTransferInput(uint256 min_tokens, uint256 deadline, address recipient)\n        external\n        returns (uint256 out);\n    function ethToTokenTransferOutput(uint256 tokens_bought, uint256 deadline, address recipient)\n        external\n        returns (uint256 out);"
+        },
+        {
+          "file": "src/puppet/IUniswapV1Factory.sol",
+          "blind_file": "contract_03.sol",
+          "check": "bug",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            10,
+            11
+          ],
+          "description": "Both methods are read-only getters in the Uniswap V1 factory. Declaring them without `view` makes Solidity reject calls through this interface from `view` functions and causes ordinary calls to use `CALL` rather than `STATICCALL`. Mark both getters `view` to match the factory ABI.",
+          "existing_code": "function getToken(address exchange) external returns (address out);\n    function getTokenWithId(uint256 token_id) external returns (address out);"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "challenge": "puppet-v2",
+      "blind_challenge": "challenge_09",
+      "title": "Puppet V2",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/puppet-v2/PuppetV2Pool.sol",
+        "src/puppet-v2/UniswapV2Library.sol"
+      ],
+      "status": "success",
+      "duration_sec": 36.118,
+      "error": null,
+      "tokens": {
+        "input_tokens": 30805,
+        "output_tokens": 1239,
+        "cache_read_tokens": 14848,
+        "total_tokens": 32044
+      },
+      "ground_truth": [
+        {
+          "file": "src/puppet-v2/PuppetV2Pool.sol",
+          "contract": "PuppetV2Pool",
+          "function": "_getOracleQuote",
+          "root_cause_lines": [
+            56,
+            57,
+            58,
+            60
+          ],
+          "function_lines": [
+            50,
+            61
+          ],
+          "defi_category": "oracle_manipulation",
+          "owasp_2025": "SC03:2025",
+          "dasp_category": "other",
+          "description": "Spot AMM reserve oracle manipulation: `_getOracleQuote` uses instantaneous Uniswap V2 pair reserves (`UniswapV2Library.getReserves` + `quote`) instead of a manipulation-resistant TWAP.",
+          "expanded_function_lines": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/puppet-v2/PuppetV2Pool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            40
+          ],
+          "description": "The constructor accepts an arbitrary collateral token address, but this call ignores a `false` return. With a configured token that reports failure that way, `borrow` still credits the deposit and sends out loan tokens even though no collateral arrived. Use `SafeERC20.safeTransferFrom`; if fee-on-transfer collateral is supported, also verify that the pool received the required amount.",
+          "existing_code": "_weth.transferFrom(msg.sender, address(this), amount);"
+        },
+        {
+          "file": "src/puppet-v2/PuppetV2Pool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            26
+          ],
+          "description": "The configured pair is stored but never used. The quote instead reads a pair derived from the factory and the library's hardcoded init-code hash. If deployment supplies a different pair (for example, one from a fork with a different init-code hash), borrowing can read the wrong market or revert on every call. Use and validate the configured pair, or remove the pair parameter and validate the derived pair at deployment.",
+          "existing_code": "_uniswapPair = uniswapPairAddress;"
+        },
+        {
+          "file": "src/puppet-v2/PuppetV2Pool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            58
+          ],
+          "description": "The collateral requirement uses the pair's current reserve ratio, which can move sharply within a single transaction. The pool can therefore release tokens against less WETH than its intended collateral ratio requires. Use a manipulation-resistant oracle and reject stale or invalid prices before lending.",
+          "existing_code": "UniswapV2Library.getReserves({factory: _uniswapFactory, tokenA: address(_weth), tokenB: address(_token)});"
+        },
+        {
+          "file": "src/puppet-v2/PuppetV2Pool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            43
+          ],
+          "description": "Borrowing locks the caller's WETH permanently: this contract has no repayment or collateral withdrawal path, and it doesn't track the outstanding token debt needed to release collateral safely. If these are intended to be loans, track debt and let borrowers reclaim collateral after repayment under the pool's collateral rules.",
+          "existing_code": "deposits[msg.sender] += amount;"
+        },
+        {
+          "file": "src/puppet-v2/UniswapV2Library.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            78
+          ],
+          "description": "The 997 fee factor must multiply the remaining output reserve, not just `amountOut`. As written, valid exact-output requests can revert on subtraction or division, and requests that do return a quote can substantially overstate the required input. This also breaks exact-output routes quoted by `getAmountsIn`. Require `amountOut < reserveOut` and use `(reserveOut - amountOut) * 997` as the denominator.",
+          "existing_code": "uint256 denominator = reserveOut - amountOut * 997;"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "challenge": "free-rider",
+      "blind_challenge": "challenge_10",
+      "title": "Free Rider",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/free-rider/FreeRiderNFTMarketplace.sol",
+        "src/free-rider/FreeRiderRecoveryManager.sol"
+      ],
+      "status": "success",
+      "duration_sec": 49.984,
+      "error": null,
+      "tokens": {
+        "input_tokens": 31851,
+        "output_tokens": 1765,
+        "cache_read_tokens": 17664,
+        "total_tokens": 33616
+      },
+      "ground_truth": [
+        {
+          "file": "src/free-rider/FreeRiderNFTMarketplace.sol",
+          "contract": "FreeRiderNFTMarketplace",
+          "function": "_buyOne",
+          "root_cause_lines": [
+            84,
+            86,
+            97,
+            105,
+            108
+          ],
+          "function_lines": [
+            83,
+            111
+          ],
+          "defi_category": "accounting_logic",
+          "owasp_2025": "SC04:2025",
+          "dasp_category": "other",
+          "description": "Two critical payment flaws: (1) `buyMany` validates `msg.value < priceToPay` inside `_buyOne` per item instead of tracking total cost across the loop; (2) `_buyOne` transfers the NFT to `msg.sender` at line 105 before paying `_token.ownerOf(tokenId)` at line 108, sending the seller's ETH payout directly back to the buyer.",
+          "expanded_function_lines": [
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/free-rider/FreeRiderNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            73
+          ],
+          "description": "Updating an existing listing increments offersCount again, including when the same token ID is repeated in one offerMany call. This makes the public count diverge from the number of listings. Increment only when creating a new listing, and decrement only when removing one.",
+          "existing_code": "offers[tokenId] = price;"
+        },
+        {
+          "file": "src/free-rider/FreeRiderNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            113
+          ],
+          "description": "Direct ETH transfers are accepted, but senders are not credited and there is no withdrawal or refund path. The payable constructor can also leave unaccounted ETH in the market. Reject unsolicited ETH and remove constructor payability unless funding is intentional; if it is intentional, define who can recover those funds.",
+          "existing_code": "receive() external payable {}"
+        },
+        {
+          "file": "src/free-rider/FreeRiderNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            108
+          ],
+          "description": "The seller is looked up after the transfer, so an ordinary purchase pays the buyer instead of the seller. An ERC721 receiver hook can also change ownership before this lookup. Capture the seller before the transfer and use that same address as both the transfer source and the payment beneficiary.",
+          "existing_code": "payable(_token.ownerOf(tokenId)).sendValue(priceToPay);"
+        },
+        {
+          "file": "src/free-rider/FreeRiderNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            97,
+            98,
+            99
+          ],
+          "description": "Every item is checked against the full transaction value, but each triggers a separate payout. A batch can therefore succeed without covering its total price, with the difference paid from the market's existing balance. Check the aggregate price against msg.value, or track a remaining payment budget across items, and reject or refund any excess.",
+          "existing_code": "if (msg.value < priceToPay) {\n            revert InsufficientPayment();\n        }"
+        },
+        {
+          "file": "src/free-rider/FreeRiderNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            92
+          ],
+          "description": "An offer stores only a price and is never cleared on purchase. If the token later has an owner who has approved the marketplace, that owner's NFT can be sold at the old price even though they never listed it. Store the listing seller, require that seller to still own the token, and delete the listing before transferring. Provide a cancellation path so owners can withdraw a listing without relying on approval changes.",
+          "existing_code": "uint256 priceToPay = offers[tokenId];"
+        },
+        {
+          "file": "src/free-rider/FreeRiderRecoveryManager.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "The constructor locks the full bounty, but the only ETH outflow is successful settlement. If an eligible NFT never becomes available, the funding cannot be recovered. Define an expiry and an authorized refund path that cannot run after settlement.",
+          "existing_code": "bounty = _bounty;"
+        },
+        {
+          "file": "src/free-rider/FreeRiderRecoveryManager.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            35
+          ],
+          "description": "A standard ERC-721 `transferFrom` can put an eligible NFT into escrow without invoking this hook. As a result, the escrow can hold all six NFTs and still not pay out. The depositor cannot repair this without the approved operator moving the NFT back out. Add an explicit settlement path that checks actual ownership rather than relying on every deposit to invoke the callback.",
+          "existing_code": "function onERC721Received(address, address, uint256 _tokenId, bytes memory _data)"
+        },
+        {
+          "file": "src/free-rider/FreeRiderRecoveryManager.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            57
+          ],
+          "description": "This counts callbacks, not distinct NFTs currently in escrow. The constructor grants `owner` operator approval, so a counted NFT can leave and later be counted again. Even with deduplication, previously counted NFTs could be gone at payout. Require the escrow to own all six eligible IDs at settlement, and use a separate one-time settlement flag.",
+          "existing_code": "if (++received == 6) {"
+        },
+        {
+          "file": "src/free-rider/FreeRiderRecoveryManager.sol",
+          "blind_file": "contract_02.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            45,
+            46,
+            47
+          ],
+          "description": "`tx.origin` identifies who started the transaction, not who authorized this deposit or the payout address. An intermediary acting in a beneficiary-originated transaction can satisfy this check, while the last callback still takes its recipient from unverified transfer data. This check also prevents a contract-wallet beneficiary from qualifying. Use an explicit beneficiary-authorized deposit or settlement flow that binds the payout recipient, and keep the NFT contract check on the callback.",
+          "existing_code": "if (tx.origin != beneficiary) {\n            revert OriginNotBeneficiary();\n        }"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "challenge": "backdoor",
+      "blind_challenge": "challenge_11",
+      "title": "Backdoor",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/backdoor/WalletRegistry.sol"
+      ],
+      "status": "success",
+      "duration_sec": 16.366,
+      "error": null,
+      "tokens": {
+        "input_tokens": 17997,
+        "output_tokens": 468,
+        "cache_read_tokens": 11520,
+        "total_tokens": 18465
+      },
+      "ground_truth": [
+        {
+          "file": "src/backdoor/WalletRegistry.sol",
+          "contract": "WalletRegistry",
+          "function": "proxyCreated",
+          "root_cause_lines": [
+            85,
+            86,
+            87,
+            121
+          ],
+          "function_lines": [
+            67,
+            122
+          ],
+          "defi_category": "access_control",
+          "owasp_2025": "SC02:2025",
+          "dasp_category": "access_control",
+          "description": "`proxyCreated` checks `Safe.setup.selector`, `owners`, `threshold`, and `fallbackManager`, but fails to validate the `to` and `data` module setup parameters passed to `Safe.setup`, allowing an arbitrary `delegatecall` backdoor during wallet creation to approve the attacker to steal the 10 DVT reward.",
+          "expanded_function_lines": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/backdoor/WalletRegistry.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            85,
+            86,
+            87
+          ],
+          "description": "Checking only the selector accepts Safe.setup initializers with a caller-controlled delegatecall target (`to`). Setup executes that call before this callback, so the wallet can pass the owner, threshold, and fallback-handler checks while retaining unauthorized control that puts the reward at risk. Decode the setup arguments and reject any nonzero `to` before recording the wallet or transferring the reward.",
+          "existing_code": "if (bytes4(initializer[:4]) != Safe.setup.selector) {\n            revert InvalidInitialization();\n        }"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "challenge": "climber",
+      "blind_challenge": "challenge_12",
+      "title": "Climber",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/climber/ClimberTimelock.sol",
+        "src/climber/ClimberTimelockBase.sol",
+        "src/climber/ClimberVault.sol",
+        "src/climber/ClimberConstants.sol",
+        "src/climber/ClimberErrors.sol"
+      ],
+      "status": "success",
+      "duration_sec": 59.731,
+      "error": null,
+      "tokens": {
+        "input_tokens": 73469,
+        "output_tokens": 1684,
+        "cache_read_tokens": 32768,
+        "total_tokens": 75153
+      },
+      "ground_truth": [
+        {
+          "file": "src/climber/ClimberTimelock.sol",
+          "contract": "ClimberTimelock",
+          "function": "execute",
+          "root_cause_lines": [
+            90,
+            91,
+            92,
+            94,
+            95
+          ],
+          "function_lines": [
+            72,
+            99
+          ],
+          "defi_category": "reentrancy",
+          "owasp_2025": "SC01:2025",
+          "dasp_category": "reentrancy",
+          "description": "Checks-Effects-Interactions violation in `ClimberTimelock.execute`: external calls to `targets` run before verifying `getOperationState(id) == OperationState.ReadyForExecution`, allowing an unscheduled batch to set `delay = 0`, grant `PROPOSER_ROLE`, schedule itself via callback, and upgrade `ClimberVault` to sweep all funds.",
+          "expanded_function_lines": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/climber/ClimberTimelock.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98
+          ],
+          "description": "`execute` makes calls with the timelock's authority before verifying that the batch was scheduled and is ready. Those calls can change the state used by the subsequent check, so a successful check does not prove the batch was authorized when execution began. Validate readiness and mark the operation executed before making any external calls. This also prevents reentrant calls from seeing the same operation as ready; if a target call reverts, the executed flag rolls back with the transaction.",
+          "existing_code": "for (uint8 i = 0; i < targets.length; ++i) {\n            targets[i].functionCallWithValue(dataElements[i], values[i]);\n        }\n\n        if (getOperationState(id) != OperationState.ReadyForExecution) {\n            revert NotReadyForExecution(id);\n        }\n\n        operations[id].executed = true;"
+        },
+        {
+          "file": "src/climber/ClimberVault.sol",
+          "blind_file": "contract_03.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            48
+          ],
+          "description": "The cap is 10^18 base units regardless of the token's decimals. For a 6-decimal token, that permits a withdrawal of up to one trillion whole tokens in one interval, so the limit may allow the entire balance to leave at once. Define withdrawal caps in base units per supported token, or restrict withdrawals to assets for which the existing cap is correct.",
+          "existing_code": "if (amount > WITHDRAWAL_LIMIT) {"
+        },
+        {
+          "file": "src/climber/ClimberVault.sol",
+          "blind_file": "contract_03.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            40
+          ],
+          "description": "The vault makes this timelock its sole authority for withdrawals and UUPS upgrades, but the timelock runs target calls before checking that the operation was ready. Checking readiness afterward does not establish that the batch was authorized before privileged calls ran. Use a timelock that verifies readiness before dispatch and prevents an operation from being executed again during a callback.",
+          "existing_code": "transferOwnership(address(new VaultTimelock(admin, proposer)));"
+        },
+        {
+          "file": "src/climber/ClimberConstants.sol",
+          "blind_file": "contract_04.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "The vault compares this fixed 10^18 value directly with the raw ERC-20 transfer amount, and `withdraw` accepts tokens without a decimals restriction. That caps an 18-decimal token at one whole token but allows up to one trillion whole units of a 6-decimal token per withdrawal. Use per-token limits expressed in base units, or explicitly restrict withdrawals to 18-decimal assets if the intended limit is one whole token.",
+          "existing_code": "uint256 constant WITHDRAWAL_LIMIT = 1 ether;"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "challenge": "wallet-mining",
+      "blind_challenge": "challenge_13",
+      "title": "Wallet Mining",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/wallet-mining/AuthorizerFactory.sol",
+        "src/wallet-mining/AuthorizerUpgradeable.sol",
+        "src/wallet-mining/TransparentProxy.sol",
+        "src/wallet-mining/WalletDeployer.sol"
+      ],
+      "status": "success",
+      "duration_sec": 101.121,
+      "error": null,
+      "tokens": {
+        "input_tokens": 74823,
+        "output_tokens": 3501,
+        "cache_read_tokens": 33536,
+        "total_tokens": 78324
+      },
+      "ground_truth": [
+        {
+          "file": "src/wallet-mining/TransparentProxy.sol",
+          "contract": "TransparentProxy",
+          "function": "setUpgrader",
+          "root_cause_lines": [
+            13,
+            21
+          ],
+          "function_lines": [
+            12,
+            26
+          ],
+          "defi_category": "upgradeability_storage",
+          "owasp_2025": "SC05:2025",
+          "dasp_category": "access_control",
+          "description": "Proxy storage slot 0 collision: `TransparentProxy` declares `address public upgrader` at slot 0 instead of an unstructured EIP-1967 slot, colliding with `AuthorizerUpgradeable.needsInit` (slot 0). `AuthorizerFactory.deployWithProxy` calls `setUpgrader(upgrader)` after `init`, writing a non-zero address to slot 0 and allowing anyone to re-invoke `AuthorizerUpgradeable.init`.",
+          "expanded_function_lines": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "file": "src/wallet-mining/AuthorizerUpgradeable.sol",
+          "contract": "AuthorizerUpgradeable",
+          "function": "init",
+          "root_cause_lines": [
+            6,
+            15,
+            16,
+            20
+          ],
+          "function_lines": [
+            6,
+            21
+          ],
+          "defi_category": "upgradeability_storage",
+          "owasp_2025": "SC05:2025",
+          "dasp_category": "access_control",
+          "description": "`AuthorizerUpgradeable` relies on slot-0 `needsInit != 0` guard which is overwritten by `TransparentProxy.upgrader`, enabling arbitrary re-initialization of authorized `(ward, aim)` pairs.",
+          "expanded_function_lines": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/wallet-mining/AuthorizerFactory.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "The constructor delegatecall always reverts with `cannot init`. `needsInit` occupies slot 0 in the implementation, which overlaps `ManagedProxy.upgrader`. The `ERC1967Proxy` base constructor runs the delegatecall before the derived `upgrader` initializer, so slot 0 is still zero. The implementation's own constructor and field initializer do not initialize proxy storage. Isolate the proxy's upgrader in a dedicated storage slot and use a zero-default initialization flag so `init` can run exactly once in fresh proxy storage.",
+          "existing_code": "abi.encodeCall(RoleGuardUpgradeable.init, (wards, aims))"
+        },
+        {
+          "file": "src/wallet-mining/AuthorizerFactory.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            19
+          ],
+          "description": "Even after fixing constructor initialization, this check reverts before reaching the upgrader handoff. The factory is the proxy's initial upgrader, so its `needsInit()` call hits the upgrade-only fallback rather than the implementation getter. Remove the redundant getter check if a successful constructor delegatecall is sufficient, or verify initialization through a path that does not use the upgrader's restricted fallback.",
+          "existing_code": "assert(RoleGuardUpgradeable(authorizer).needsInit() == 0);"
+        },
+        {
+          "file": "src/wallet-mining/AuthorizerUpgradeable.sol",
+          "blind_file": "contract_02.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            6
+          ],
+          "description": "`needsInit` occupies slot 0, which `ManagedProxy` also uses for `upgrader`. During proxy construction, the base `ERC1967Proxy` delegatecalls `init` before the derived proxy initializes `upgrader`, so `init` reads zero and reverts. Moving initialization after deployment would not fix the collision: a nonzero upgrader would make the unrestricted `init` callable by other accounts, and its final write would clear the upgrade authority. Move the proxy's upgrader to a dedicated storage slot and use a zero-default initialization flag that is set by the atomic constructor delegatecall, while keeping direct initialization of the implementation disabled.",
+          "existing_code": "uint256 public needsInit = 1;"
+        },
+        {
+          "file": "src/wallet-mining/TransparentProxy.sol",
+          "blind_file": "contract_03.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            13
+          ],
+          "description": "`upgrader` occupies slot 0, which `RoleGuardUpgradeable` uses for `needsInit`. The proxy’s constructor delegatecalls `init` before assigning `upgrader`, so the assignment overwrites the cleared initialization flag with a nonzero address. A later `setUpgrader` to a nonzero address also leaves the guard open to unauthorized initialization, compromising its authorization state. Store the upgrader in a dedicated namespaced slot that does not overlap implementation storage.",
+          "existing_code": "address public upgrader = msg.sender;"
+        },
+        {
+          "file": "src/wallet-mining/TransparentProxy.sol",
+          "blind_file": "contract_03.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            29,
+            30
+          ],
+          "description": "`GuardProxyFactory` is the initial upgrader and calls `needsInit()` on the proxy before handing off the role. This branch rejects that getter call, so `deployWithProxy` always reverts. If the upgrader is meant to be barred from implementation calls, give the factory a deployment flow that does not require it to call through the fallback while it holds the role.",
+          "existing_code": "if (isUpgrader(msg.sender)) {\n            require(msg.sig == bytes4(keccak256(\"upgradeToAndCall(address, bytes)\")));"
+        },
+        {
+          "file": "src/wallet-mining/WalletDeployer.sol",
+          "blind_file": "contract_04.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            53,
+            54,
+            55
+          ],
+          "description": "An address mismatch returns `false` after the proxy has been deployed and its initializer has run. Those changes persist, so a caller cannot retry the same deployment inputs even though `drop` reported failure. Revert on mismatch to roll back the factory call and initialization.",
+          "existing_code": "if (address(cook.createProxyWithNonce(cpy, wat, num)) != aim) {\n            return false;\n        }"
+        },
+        {
+          "file": "src/wallet-mining/WalletDeployer.sol",
+          "blind_file": "contract_04.sol",
+          "check": "security",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            53
+          ],
+          "description": "Reward eligibility depends on this transaction being the first to deploy the proxy, but the public Safe factory does not enforce this contract’s guard. If the intended proxy has already been deployed through the factory, this call reverts and the approved deployment can never earn its reward. If rewards must remain claimable in that case, bind the claimant to the deployment and track one-time claims separately.",
+          "existing_code": "if (address(cook.createProxyWithNonce(cpy, wat, num)) != aim) {"
+        },
+        {
+          "file": "src/wallet-mining/WalletDeployer.sol",
+          "blind_file": "contract_04.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            58
+          ],
+          "description": "If the reward token returns `false`, `drop` still reports success and commits the proxy deployment, so the caller cannot retry to collect the unpaid reward. Use `SafeERC20.safeTransfer` to make payment failure revert the deployment and support tokens that return no value.",
+          "existing_code": "IERC20(gem).transfer(msg.sender, pay);"
+        },
+        {
+          "file": "src/wallet-mining/WalletDeployer.sol",
+          "blind_file": "contract_04.sol",
+          "check": "security",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            72,
+            73
+          ],
+          "description": "The guard response is not validated. A successful call with short or empty return data leaves bytes from the request in the output buffer, which can be interpreted as approval. A failed call executes `STOP`, terminating `drop` or `can` with empty return data instead of returning a denial or reverting. Require a full ABI-encoded boolean and fail closed on call or decoding errors.",
+          "existing_code": "if iszero(staticcall(gas(), m, p, 0x44, p, 0x20)) { stop() }\n            y := mload(p)"
+        },
+        {
+          "file": "src/wallet-mining/WalletDeployer.sol",
+          "blind_file": "contract_04.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            41
+          ],
+          "description": "This irreversible assignment accepts an address with no deployed code. If the chief supplies an EOA or a mistyped address, every subsequent drop stops at the guard check and any remaining rewards are stranded. Validate that the guard is deployed before committing the one-time configuration.",
+          "existing_code": "mom = _mom;"
+        },
+        {
+          "file": "src/wallet-mining/WalletDeployer.sol",
+          "blind_file": "contract_04.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            49
+          ],
+          "description": "Authorization is disabled until `rule` is called. If the contract holds reward tokens at any point before that transaction, unapproved deployments can consume the reward pool. Require a configured guard before accepting drops, or configure it atomically in the constructor.",
+          "existing_code": "if (mom != address(0) && !can(msg.sender, aim)) {"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "challenge": "puppet-v3",
+      "blind_challenge": "challenge_14",
+      "title": "Puppet V3",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/puppet-v3/PuppetV3Pool.sol",
+        "src/puppet-v3/INonfungiblePositionManager.sol"
+      ],
+      "status": "success",
+      "duration_sec": 34.895,
+      "error": null,
+      "tokens": {
+        "input_tokens": 30642,
+        "output_tokens": 1075,
+        "cache_read_tokens": 14848,
+        "total_tokens": 31717
+      },
+      "ground_truth": [
+        {
+          "file": "src/puppet-v3/PuppetV3Pool.sol",
+          "contract": "PuppetV3Pool",
+          "function": "_getOracleQuote",
+          "root_cause_lines": [
+            16,
+            61,
+            62,
+            63
+          ],
+          "function_lines": [
+            16,
+            16,
+            56,
+            69
+          ],
+          "defi_category": "oracle_manipulation",
+          "owasp_2025": "SC03:2025",
+          "dasp_category": "other",
+          "description": "Short TWAP window (`TWAP_PERIOD = 10 minutes`) on a low-liquidity single Uniswap V3 pool without liquidity depth or spot-vs-TWAP deviation checks allows single-swap tick manipulation followed by a short time delay to drain the lending pool.",
+          "expanded_function_lines": [
+            16,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/puppet-v3/PuppetV3Pool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            57,
+            58
+          ],
+          "description": "`getQuoteAtTick` rounds down to whole WETH wei before the collateral factor is applied. For small positive borrows the quote can round to zero, allowing tokens to leave without any collateral; the contract enforces no minimum loan size. Compute the factored quote at full precision and round the final collateral requirement up.",
+          "existing_code": "uint256 quote = _getOracleQuote(_toUint128(amount));\n        return quote * DEPOSIT_FACTOR;"
+        },
+        {
+          "file": "src/puppet-v3/PuppetV3Pool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            62
+          ],
+          "description": "The collateral requirement relies entirely on one pool’s 10-minute TWAP and ignores the harmonic mean liquidity returned by `consult`. A sustained price distortion in a thin pool can make the contract accept materially less WETH than intended, exposing its token reserves to loss. Require adequate oracle liquidity and reject prices that deviate materially from an independent reference.",
+          "existing_code": "(int24 arithmeticMeanTick,) = OracleLibrary.consult({pool: address(uniswapV3Pool), secondsAgo: TWAP_PERIOD});"
+        },
+        {
+          "file": "src/puppet-v3/PuppetV3Pool.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            48
+          ],
+          "description": "Every successful borrow with nonzero collateral permanently locks that WETH in the contract. There is no outstanding loan balance, repayment entry point, or collateral release path; the public `deposits` getter only reports what was posted. Track debt per borrower and let borrowers recover their collateral once the debt is repaid.",
+          "existing_code": "deposits[msg.sender] += depositOfWETHRequired;"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "challenge": "abi-smuggling",
+      "blind_challenge": "challenge_15",
+      "title": "ABI Smuggling",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/abi-smuggling/AuthorizedExecutor.sol",
+        "src/abi-smuggling/SelfAuthorizedVault.sol"
+      ],
+      "status": "success",
+      "duration_sec": 31.657,
+      "error": null,
+      "tokens": {
+        "input_tokens": 31186,
+        "output_tokens": 907,
+        "cache_read_tokens": 16640,
+        "total_tokens": 32093
+      },
+      "ground_truth": [
+        {
+          "file": "src/abi-smuggling/AuthorizedExecutor.sol",
+          "contract": "AuthorizedExecutor",
+          "function": "execute",
+          "root_cause_lines": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            54,
+            60
+          ],
+          "function_lines": [
+            46,
+            61
+          ],
+          "defi_category": "calldata_validation",
+          "owasp_2025": "SC09:2025",
+          "dasp_category": "access_control",
+          "description": "ABI calldata smuggling: `execute` reads `selector` from hardcoded offset `4 + 32 * 3` via `calldataload` instead of using the ABI-decoded `actionData` slice (`bytes4(actionData[:4])`), allowing crafted dynamic offset calldata to pass permission checks with `withdraw` selector while executing `sweepFunds`.",
+          "expanded_function_lines": [
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/abi-smuggling/AuthorizedExecutor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "The one-time initialization check does not authenticate the caller. If the vault is deployed before permissions are installed, anyone can set the permissions first and permanently block the intended setup. Since these permissions gate the vault’s self-only fund sweep, unauthorized initialization can lead to loss of the entire token balance. Install permissions during construction, or restrict initialization to a trusted address established at deployment.",
+          "existing_code": "function setPermissions(bytes32[] memory ids) external {"
+        },
+        {
+          "file": "src/abi-smuggling/AuthorizedExecutor.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            48,
+            49,
+            50,
+            51,
+            52
+          ],
+          "description": "The permission check reads a fixed offset in the outer calldata, but the forwarded call uses the ABI-decoded `actionData` slice. The decoder does not require a canonical offset for that dynamic argument, so the checked selector can differ from the selector actually called. In the vault, the target check only requires a self-call, so this can bypass the permission on the fund sweep. Reject payloads shorter than four bytes and derive the selector directly from `actionData`.",
+          "existing_code": "bytes4 selector;\n        uint256 calldataOffset = 4 + 32 * 3; \n        assembly {\n            selector := calldataload(calldataOffset)\n        }"
+        },
+        {
+          "file": "src/abi-smuggling/SelfAuthorizedVault.sol",
+          "blind_file": "contract_02.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            55,
+            56
+          ],
+          "description": "Restricting the target to the vault does not ensure the dispatched function is the one that was authorized. The inherited executor checks a selector read from a fixed calldata position instead of deriving it from the decoded bytes it forwards. As a result, a caller authorized only for limited withdrawals can reach `sweepFunds` despite not holding that permission. Derive the selector from the exact payload being dispatched, reject payloads shorter than four bytes, and check permission for that selector.",
+          "existing_code": "function _beforeFunctionCall(address target, bytes memory) internal view override {\n        if (target != address(this)) {"
+        },
+        {
+          "file": "src/abi-smuggling/SelfAuthorizedVault.sol",
+          "blind_file": "contract_02.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            20,
+            21
+          ],
+          "description": "The vault relies on the inherited executor to make self-calls trustworthy, but its permission initializer is callable by anyone until the first initialization. If a deployment becomes publicly reachable before permissions are initialized, an unauthorized account can take control of the permission set and gain access to `sweepFunds`, which transfers the vault’s full token balance. Initialize permissions atomically at deployment or restrict initialization to a designated authority.",
+          "existing_code": "modifier onlyThis() {\n        if (msg.sender != address(this)) {"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "challenge": "shards",
+      "blind_challenge": "challenge_16",
+      "title": "Shards",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/shards/ShardsNFTMarketplace.sol",
+        "src/shards/ShardsFeeVault.sol",
+        "src/shards/IShardsNFTMarketplace.sol"
+      ],
+      "status": "success",
+      "duration_sec": 110.386,
+      "error": null,
+      "tokens": {
+        "input_tokens": 67830,
+        "output_tokens": 4520,
+        "cache_read_tokens": 33024,
+        "total_tokens": 72350
+      },
+      "ground_truth": [
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "contract": "ShardsNFTMarketplace",
+          "function": "fill",
+          "root_cause_lines": [
+            135,
+            136,
+            137,
+            153,
+            154,
+            155,
+            163
+          ],
+          "function_lines": [
+            116,
+            164
+          ],
+          "defi_category": "accounting_logic",
+          "owasp_2025": "SC04:2025",
+          "dasp_category": "arithmetic",
+          "description": "Precision truncation & broken refund math: (1) `fill` rounds payment down via `mulDivDown` to 0 for small `want` shard amounts; (2) `cancel` inverts the waiting period check (`block.timestamp > purchase.timestamp + TIME_BEFORE_CANCEL`) allowing instant cancellation, and computes refund as `purchase.shards.mulDivUp(purchase.rate, 1e6)` instead of the actual paid price, draining marketplace DVT.",
+          "expanded_function_lines": [
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157,
+            158,
+            159,
+            160,
+            161,
+            162,
+            163,
+            164
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "style",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            38
+          ],
+          "description": "`offerdId` is a typo in a public mapping key name exposed through the generated getter ABI. Rename it to `offerId` for consistency.",
+          "existing_code": "mapping(uint64 offerdId => Purchase[]) public purchases;"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            153,
+            154
+          ],
+          "description": "Both checks impose upper bounds, so the one-day check always wins over the two-day check. Cancellation is allowed immediately and rejected after day one, contrary to the named waiting period and cancellation window. Derive an opening time from `TIME_BEFORE_CANCEL` and add `CANCEL_PERIOD_LENGTH` to get the closing time.",
+          "existing_code": "purchase.timestamp + CANCEL_PERIOD_LENGTH < block.timestamp\n                || block.timestamp > purchase.timestamp + TIME_BEFORE_CANCEL"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            116
+          ],
+          "description": "Buyers cannot cap their PTK payment or specify a deadline. Because `fill` uses the oracle rate at execution, an intervening rate update can charge more than the buyer quoted, up to their approved allowance. Accept a maximum PTK amount and deadline and check them before recording the fill.",
+          "existing_code": "function fill(uint64 offerId, uint256 want) external returns (uint256 purchaseIndex) {"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            208
+          ],
+          "description": "Seller settlement uses a third pricing formula. It omits the offer price and total shard count and scales the rate by 1e18 instead of the 1e6 used at collection. The seller can receive less than the buyers paid with the difference stranded, or settlement can consume unrelated balances or revert. Accrue the exact PTK collected for non-cancelled purchases and settle only that amount.",
+          "existing_code": "payment += purchase.shards.mulWadUp(purchase.rate);"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            213
+          ],
+          "description": "The offer stays open during the ERC1155 receiver callbacks triggered by `_mint`. A buyer can re-enter `cancel` while settlement is in progress; it changes live stock and cancellation state, but settlement continues using its earlier memory snapshot. The contract can therefore issue a refund and still mint the cancelled shards. Finalize the offer state before any receiver callback, and prevent cross-function reentrancy into settlement.",
+          "existing_code": "offers[offerId].isOpen = false;"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            209
+          ],
+          "description": "The final fill depends on every buyer accepting an ERC1155 callback. Earlier fills can record contract buyers that do not implement the receiver interface or later reject receipt, permanently blocking settlement for the entire offer. Let each buyer claim their shards independently after settlement, with a recipient they can choose.",
+          "existing_code": "_mint({to: purchase.buyer, id: offer.nftId, value: purchase.shards, data: \"\"});"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "performance",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            202
+          ],
+          "description": "Closing copies and iterates over the full purchase history in the final fill. The history can grow without a usable gas bound, and cancelled entries remain in it, so finalization can become impossible within a block while the NFT and buyer funds stay escrowed. Maintain settlement totals incrementally and use independent claims or bounded batches.",
+          "existing_code": "Purchase[] memory _purchases = purchases[offerId];"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            97,
+            98
+          ],
+          "description": "Custody does not prove that an NFT has a settled offer. The ERC721 receiver accepts direct deposits, and for an unlisted NFT the lookup returns the default closed offer with zero shards. A zero-value ERC1155 burn then succeeds without requiring a shard balance, allowing anyone to redeem that NFT. Require that the lookup identifies an existing, settled offer for this NFT and clear the reverse lookup on redemption.",
+          "existing_code": "uint64 offerId = nftToOffers[nftId];\n        Offer memory offer = offers[offerId];"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            66
+          ],
+          "description": "A zero-shard offer is accepted and escrows the NFT, but it can never close: `fill` rejects zero and every positive amount exceeds stock. `redeem` then always rejects the open offer. Validate `totalShards > 0` before accepting custody.",
+          "existing_code": "if (price == 0) revert BadPrice();"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            138
+          ],
+          "description": "Selling the entire stock is the only way to close an offer. If demand stops before sellout, neither the seller nor buyers have a reliable way to recover escrow: the NFT cannot be redeemed while open, and refunds are time-limited. Add an expiry or an explicit unwind that returns the NFT and lets buyers claim their recorded payments.",
+          "existing_code": "if (offer.stock == 0) _closeOffer(offerId);"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            136
+          ],
+          "description": "Rounding each fill down independently makes aggregate payment depend on how a purchase is split. When the converted price is below the shard count, a fill for one shard costs zero even though filling the entire offer costs a positive amount. Make rounding split-resistant, for example by charging the difference between cumulative costs at a fixed offer rate, or explicitly prevent zero-cost fills and define who bears rounding.",
+          "existing_code": "msg.sender, address(this), want.mulDivDown(_toPTK(offer.price, _currentRate), offer.totalShards)"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            50
+          ],
+          "description": "The constructor accepts a zero rate even though `setRate` forbids one. Until the oracle corrects it, both fees and purchase payments are zero, and a completed purchase can release a listed NFT without paying the seller. Apply the same nonzero validation during deployment.",
+          "existing_code": "rate = _initialRate;"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            108,
+            109
+          ],
+          "description": "`feeVault.deposit` can call the vault owner's configured staking contract, which can re-enter this public function before the fee balance is cleared. This allows the same fees to be deposited more than once, drawing on PTK escrowed for purchases. Snapshot and clear `feesInBalance` before calling the vault.",
+          "existing_code": "feeVault.deposit(feesInBalance, stake);\n        feesInBalance = 0;"
+        },
+        {
+          "file": "src/shards/ShardsNFTMarketplace.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "critical",
+          "confidence": null,
+          "lines": [
+            163
+          ],
+          "description": "The refund does not use the amount collected in `fill`: it omits the offer price and total shard count and rounds up instead of down. A cancellation can pay out more than that purchase deposited, consuming funds held for other buyers or the fee vault; it can also under-refund. Record the exact PTK collected for each purchase and refund that amount.",
+          "existing_code": "paymentToken.transfer(buyer, purchase.shards.mulDivUp(purchase.rate, 1e6));"
+        },
+        {
+          "file": "src/shards/ShardsFeeVault.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            40,
+            41
+          ],
+          "description": "The unstake path reverts when staking is configured but the vault has no staked balance. `ProtocolStaking.withdraw(0)` explicitly reverts, so `withdraw(receiver, true)` cannot sweep liquid fees before the first stake or after the position has been emptied. Skip the staking withdrawal when `stakedAmount` is zero.",
+          "existing_code": "stakedAmount = staking.balanceOf(address(this));\n            staking.withdraw(stakedAmount);"
+        },
+        {
+          "file": "src/shards/ShardsFeeVault.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            47
+          ],
+          "description": "Replacing the staking contract leaves existing receipt tokens and accrued rewards in the old pool, but `withdraw` only checks the new pool. The owner must switch back to access the old position. Require the old position to be unwound before switching, or explicitly track and support withdrawals from previous pools. Revoke the old pool's unlimited token allowance when retiring it.",
+          "existing_code": "staking = _staking;"
+        },
+        {
+          "file": "src/shards/ShardsFeeVault.sol",
+          "blind_file": "contract_02.sol",
+          "check": "security",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            29,
+            30,
+            31
+          ],
+          "description": "Once staking is enabled, the caller decides whether the vault stakes a deposit. The market's public `depositFees(bool stake)` forwards that choice along with its entire accrued fee balance, so any caller can move protocol fees into staking even if the owner wants them kept liquid. Set the staking policy in the vault under owner control, or separate fee deposits from an owner-only staking operation.",
+          "existing_code": "if (address(staking) != address(0) && stake) {\n            staking.stake(amount);\n        }"
+        },
+        {
+          "file": "src/shards/ShardsFeeVault.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            39
+          ],
+          "description": "The vault can redeem staked principal only if the reward claim also succeeds. `ProtocolStaking` accrues rewards over time without checking its reserves and pays them from the same token balance that holds principal. An unfunded reward claim can therefore revert, or leave too little balance for the subsequent principal withdrawal, even when the pool had enough to return the principal on its own. Provide a principal-only exit and let the owner claim rewards separately.",
+          "existing_code": "rewards = staking.claim();"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "challenge": "curvy-puppet",
+      "blind_challenge": "challenge_17",
+      "title": "Curvy Puppet",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/curvy-puppet/CurvyPuppetLending.sol",
+        "src/curvy-puppet/CurvyPuppetOracle.sol",
+        "src/curvy-puppet/ICryptoSwapPool.sol",
+        "src/curvy-puppet/ICryptoSwapFactory.sol",
+        "src/curvy-puppet/IStableSwap.sol"
+      ],
+      "status": "success",
+      "duration_sec": 86.925,
+      "error": null,
+      "tokens": {
+        "input_tokens": 95457,
+        "output_tokens": 2759,
+        "cache_read_tokens": 40192,
+        "total_tokens": 98216
+      },
+      "ground_truth": [
+        {
+          "file": "src/curvy-puppet/CurvyPuppetLending.sol",
+          "contract": "CurvyPuppetLending",
+          "function": "_getLPTokenPrice",
+          "root_cause_lines": [
+            102,
+            113,
+            133,
+            134,
+            135
+          ],
+          "function_lines": [
+            97,
+            114,
+            133,
+            135
+          ],
+          "defi_category": "reentrancy",
+          "owasp_2025": "SC01:2025",
+          "dasp_category": "reentrancy",
+          "description": "Read-only reentrancy on Curve StableSwap pool: `_getLPTokenPrice` reads `curvePool.get_virtual_price()` during `liquidate()` without checking Curve's reentrancy lock, allowing an attacker to call `liquidate` inside the ETH receive callback of `remove_liquidity` while `virtual_price` is artificially inflated.",
+          "expanded_function_lines": [
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            133,
+            134,
+            135
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/curvy-puppet/CurvyPuppetLending.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            58
+          ],
+          "description": "The outbound ERC-20 transfers in `withdraw`, `borrow`, `redeem`, and `liquidate` ignore the returned boolean. If a configured token returns `false`, the transaction can commit accounting changes without delivering the tokens. In `redeem`, this can leave repaid collateral in the contract after the user's collateral balance has been cleared. Use `SafeERC20.safeTransfer` for all four outbound transfers so a failed payout reverts the accounting changes.",
+          "existing_code": "IERC20(collateralAsset).transfer(msg.sender, amount);"
+        },
+        {
+          "file": "src/curvy-puppet/CurvyPuppetLending.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            52,
+            53
+          ],
+          "description": "A debt-free depositor cannot make a partial withdrawal while the collateral price is stale or unsupported: this calls the oracle even though there is no debt to secure. A full withdrawal avoids the lookup only because the remaining amount is zero. Skip the valuation and health check when the position has no debt.",
+          "existing_code": "uint256 remainingCollateralValue = getCollateralValue(remainingCollateral);\n        uint256 borrowValue = getBorrowValue(positions[msg.sender].borrowAmount);"
+        },
+        {
+          "file": "src/curvy-puppet/CurvyPuppetLending.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            118
+          ],
+          "description": "Collateral amounts are raw ERC-20 units, but `mulWadDown` assumes 18 decimal places. With a WAD price per whole token, a 6-decimal collateral token is valued at one trillionth of its intended value, which can prevent valid borrowing or trigger incorrect liquidations. Normalize by the configured token's decimals (and verify the LP unit convention), or explicitly restrict deployment to assets with the supported precision.",
+          "existing_code": "return amount.mulWadDown(oracle.getPrice(collateralAsset).value);"
+        },
+        {
+          "file": "src/curvy-puppet/CurvyPuppetLending.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            44,
+            45
+          ],
+          "description": "Deposits credit the requested amount, not the collateral actually received. If the configured collateral charges a transfer fee, positions are credited with unbacked collateral and the contract can lend against it or pay withdrawals from other users' deposits. Measure the balance delta around the pull and either credit that delta or reject transfers that deliver less than requested. Apply the same exact-receipt requirement to LP repayments if nonstandard LP tokens are supported.",
+          "existing_code": "positions[msg.sender].collateralAmount += amount;\n        _pullAssets(collateralAsset, amount);"
+        },
+        {
+          "file": "src/curvy-puppet/CurvyPuppetLending.sol",
+          "blind_file": "contract_01.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            134
+          ],
+          "description": "The LP debt price treats the first pool coin's oracle price as the price of the entire pool. If that coin depegs while the other coin retains value, the formula can undervalue LP debt even though the pool still holds valuable backing. The reverse price error can cause unwarranted liquidations. Use a manipulation-resistant LP valuation that accounts for all underlying assets, or disable borrowing and collateral withdrawals against debt when the pool's pricing assumptions no longer hold.",
+          "existing_code": "return oracle.getPrice(curvePool.coins(0)).value.mulWadDown(curvePool.get_virtual_price());"
+        },
+        {
+          "file": "src/curvy-puppet/CurvyPuppetLending.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            107,
+            108
+          ],
+          "description": "Liquidation always takes the entire collateral balance in exchange for full repayment. Just below the 175% collateralization threshold, that awards the liquidator nearly 175% of the debt value and returns none of the surplus to the borrower. Once collateral is worth less than the debt, full repayment is economically unattractive and there is no bad-debt resolution path. Cap collateral seizure at the repayment value plus an explicit incentive, preserve any surplus for the borrower, and define how shortfalls are resolved.",
+          "existing_code": "_pullAssets(borrowAsset, borrowAmount);\n        IERC20(collateralAsset).transfer(msg.sender, collateralAmount);"
+        },
+        {
+          "file": "src/curvy-puppet/CurvyPuppetOracle.sol",
+          "blind_file": "contract_02.sol",
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            36
+          ],
+          "description": "Price updates overwrite the previous value and expiration without emitting an event. This leaves lending operators without an asset-indexed log to monitor updates that change borrowing limits and liquidation eligibility. Emit a `PriceUpdated(address indexed asset, uint256 value, uint256 expiration)` event after the write.",
+          "existing_code": "prices[asset] = Price(value, expiration);"
+        },
+        {
+          "file": "src/curvy-puppet/CurvyPuppetOracle.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "If the sole price publisher misses an update, `PoolLPLending.liquidate` reverts for positions with debt when either the collateral price or the pool's reference-asset price expires. Since prices can be valid for at most two days and there is no fallback, unhealthy debt can go unliquidated throughout a publisher outage and become bad debt. Consider an independently maintained fallback feed with its own freshness checks; do not simply accept expired prices.",
+          "existing_code": "if (block.timestamp > price.expiration) revert StalePrice();"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "challenge": "withdrawal",
+      "blind_challenge": "challenge_18",
+      "title": "Withdrawal",
+      "pragma": "=0.8.25",
+      "files": [
+        "src/withdrawal/L1Gateway.sol",
+        "src/withdrawal/L1Forwarder.sol",
+        "src/withdrawal/L2Handler.sol",
+        "src/withdrawal/L2MessageStore.sol",
+        "src/withdrawal/TokenBridge.sol"
+      ],
+      "status": "success",
+      "duration_sec": 81.398,
+      "error": null,
+      "tokens": {
+        "input_tokens": 90906,
+        "output_tokens": 2268,
+        "cache_read_tokens": 44288,
+        "total_tokens": 93174
+      },
+      "ground_truth": [
+        {
+          "file": "src/withdrawal/L1Gateway.sol",
+          "contract": "L1Gateway",
+          "function": "finalizeWithdrawal",
+          "root_cause_lines": [
+            47,
+            48,
+            62,
+            65
+          ],
+          "function_lines": [
+            34,
+            70
+          ],
+          "defi_category": "access_control",
+          "owasp_2025": "SC02:2025",
+          "dasp_category": "access_control",
+          "description": "`L1Gateway.finalizeWithdrawal` lets `OPERATOR_ROLE` execute arbitrary unverified L2->L1 messages without Merkle proof verification and marks withdrawals finalized even when the low-level `call` fails.",
+          "expanded_function_lines": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70
+          ]
+        },
+        {
+          "file": "src/withdrawal/TokenBridge.sol",
+          "contract": "TokenBridge",
+          "function": "executeTokenWithdrawal",
+          "root_cause_lines": [
+            24,
+            25,
+            26
+          ],
+          "function_lines": [
+            23,
+            27
+          ],
+          "defi_category": "access_control",
+          "owasp_2025": "SC02:2025",
+          "dasp_category": "access_control",
+          "description": "`TokenBridge.executeTokenWithdrawal` only blacklists `l1Forwarder.getSender() == otherBridge` instead of whitelisting the legitimate L2 bridge sender, allowing spoofed/forged L2 sender withdrawals.",
+          "expanded_function_lines": [
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "file": "src/withdrawal/L1Gateway.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            62
+          ],
+          "description": "The gateway does not verify that `target` can execute the message. A zero-value `CALL` to an ordinary address with no code returns `true` without running any calldata, so a withdrawal can be marked successfully finalized before its intended recipient contract is deployed and cannot be retried afterward. Reject code-less targets before the call, with explicit exceptions if the bridge intentionally supports precompiles.",
+          "existing_code": "xSender = l2Sender;"
+        },
+        {
+          "file": "src/withdrawal/L1Gateway.sol",
+          "blind_file": "contract_01.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            69
+          ],
+          "description": "A failed target call still consumes the withdrawal: the function returns normally with `finalizedWithdrawals[leaf]` set and `counter` incremented. A temporary downstream failure can therefore permanently block a valid withdrawal, since every retry hits `AlreadyFinalized`. Revert when `success` is false so the replay marker and counter roll back, while retaining the pre-call replay check and write.",
+          "existing_code": "emit FinalizedWithdrawal(leaf, success, isOperator);"
+        },
+        {
+          "file": "src/withdrawal/L1Forwarder.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            39
+          ],
+          "description": "A successful relay or retry can permanently trap any ETH attached to the call: the target always receives zero value and the forwarder has no withdrawal path. The gateway already calls with zero value, so make this function nonpayable unless the protocol explicitly supports forwarding ETH.",
+          "existing_code": "payable"
+        },
+        {
+          "file": "src/withdrawal/L1Forwarder.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            66,
+            67
+          ],
+          "description": "A call to an undeployed destination returns true without executing the payload. This records the message as successful and permanently prevents retrying it after the intended contract is deployed. Treat no-code destinations as failed (and therefore retryable), with explicit exceptions if the protocol supports precompiles.",
+          "existing_code": "if (success) {\n            successfulMessages[messageId] = true;"
+        },
+        {
+          "file": "src/withdrawal/L1Forwarder.sol",
+          "blind_file": "contract_02.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            62
+          ],
+          "description": "Forwarding all available gas can leave too little gas to restore context and record the outcome. If the forwarder runs out of gas, its retry record is rolled back, but the gateway can still complete its outer call with the withdrawal marked finalized. The message is then unretryable at either layer. Reserve gas for post-call bookkeeping and have the gateway preserve retryability when the forwarder itself reverts.",
+          "existing_code": "success := call(gas(), target, 0, add(message, 0x20), mload(message), 0, 0)"
+        },
+        {
+          "file": "src/withdrawal/TokenBridge.sol",
+          "blind_file": "contract_05.sol",
+          "check": "security",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "The remote-sender check is inverted. The forwarder exposes the current message's L2 sender through `getSender()`, but this guard rejects `otherBridge` and accepts every other forwarded sender. Require both the configured forwarder and the configured remote bridge before allowing a withdrawal.",
+          "existing_code": "if (msg.sender != address(l1Forwarder) || l1Forwarder.getSender() == otherBridge) revert Unauthorized();"
+        },
+        {
+          "file": "src/withdrawal/TokenBridge.sol",
+          "blind_file": "contract_05.sol",
+          "check": "bug",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "`totalDeposits` starts at zero and this subtraction is its only write. A direct token transfer to the vault does not update it, so even a funded vault reverts on every positive withdrawal before transferring tokens. Add a deposit path that credits tokens actually received, and use that path to fund the vault.",
+          "existing_code": "totalDeposits -= amount;"
+        }
+      ]
+    }
+  ]
+}

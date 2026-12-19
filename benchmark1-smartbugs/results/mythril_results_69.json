@@ -1,0 +1,3180 @@
+{
+  "total_contracts": 69,
+  "stats": {
+    "success": 67,
+    "error": 1,
+    "timeout": 1
+  },
+  "total_duration_sec": 2875.04,
+  "results": [
+    {
+      "name": "FibonacciBalance.sol",
+      "path": "access_control/FibonacciBalance.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 82.411,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            31
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            38
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-112",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            38
+          ],
+          "description": "Delegatecall to user-supplied address: The contract delegates execution to another contract with a user-supplied address.\nThe smart contract delegates execution to a user-supplied address.This could allow an attacker to execute arbitrary code in the context of this contract account and manipulate the state of the contract account or execute actions on its behalf."
+        },
+        {
+          "check": "SWC-112",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            31
+          ],
+          "description": "Delegatecall to user-supplied address: The contract delegates execution to another contract with a user-supplied address.\nThe smart contract delegates execution to a user-supplied address.This could allow an attacker to execute arbitrary code in the context of this contract account and manipulate the state of the contract account or execute actions on its behalf."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "State access after external call: Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        },
+        {
+          "check": "SWC-113",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "Multiple Calls in a Single Transaction: Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they’re part of your own codebase)."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        }
+      ]
+    },
+    {
+      "name": "arbitrary_location_write_simple.sol",
+      "path": "access_control/arbitrary_location_write_simple.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 22.536,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-124",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            33
+          ],
+          "description": "Write to an arbitrary storage location: The caller can write to arbitrary storage locations.\nIt is possible to write to arbitrary storage locations. By modifying the values of storage variables, attackers may bypass security controls or manipulate the business logic of the smart contract."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation.  This issue is reported for internal compiler generated code."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation.  This issue is reported for internal compiler generated code."
+        }
+      ]
+    },
+    {
+      "name": "incorrect_constructor_name1.sol",
+      "path": "access_control/incorrect_constructor_name1.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 14.963,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "incorrect_constructor_name2.sol",
+      "path": "access_control/incorrect_constructor_name2.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 10.783,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            30
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            30
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "incorrect_constructor_name3.sol",
+      "path": "access_control/incorrect_constructor_name3.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 8.57,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            29
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            29
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "mapping_write.sol",
+      "path": "access_control/mapping_write.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 15.377,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values). This issue is reported for internal compiler generated code."
+        },
+        {
+          "check": "SWC-124",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Write to an arbitrary storage location: The caller can write to arbitrary storage locations.\nIt is possible to write to arbitrary storage locations. By modifying the values of storage variables, attackers may bypass security controls or manipulate the business logic of the smart contract."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "multiowned_vulnerable.sol",
+      "path": "access_control/multiowned_vulnerable.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 86.511,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            38
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "mycontract.sol",
+      "path": "access_control/mycontract.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 8.973,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-115",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Dependence on tx.origin: Use of tx.origin as a part of authorization control.\nThe tx.origin environment variable has been found to influence a control flow decision. Note that using tx.origin as a security control might cause a situation where a user inadvertently authorizes a smart contract to perform an action on their behalf. It is recommended to use msg.sender instead."
+        }
+      ]
+    },
+    {
+      "name": "parity_wallet_bug_1.sol",
+      "path": "access_control/parity_wallet_bug_1.sol",
+      "pragma": "0.4.11",
+      "status": "error",
+      "duration_sec": 3.984,
+      "error": "Solc experienced a fatal error.\n\n/src/dataset_icse69/access_control/parity_wallet_bug_1.sol:18:1: : Source file requires different compiler version (current compiler is 0.4.11+commit.68ef5810.Linux.g++ - note that nightly builds are considered to be strictly less than the released version\npragma solidity 0.4.9; /* originally ^0.4.9, but doesn't compile with ^0.4.11 */\n^--------------------^",
+      "ground_truth": [
+        {
+          "lines": [
+            223
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            437
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "parity_wallet_bug_2.sol",
+      "path": "access_control/parity_wallet_bug_2.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 77.337,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            226
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            233
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            70
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            166
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            113
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            226
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            187
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            186
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "phishable.sol",
+      "path": "access_control/phishable.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 21.272,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-115",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Dependence on tx.origin: Use of tx.origin as a part of authorization control.\nThe tx.origin environment variable has been found to influence a control flow decision. Note that using tx.origin as a security control might cause a situation where a user inadvertently authorizes a smart contract to perform an action on their behalf. It is recommended to use msg.sender instead."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            21
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            21
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "proxy.sol",
+      "path": "access_control/proxy.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 20.81,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            19
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-112",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            19
+          ],
+          "description": "Delegatecall to user-supplied address: The contract delegates execution to another contract with a user-supplied address.\nThe smart contract delegates execution to a user-supplied address.This could allow an attacker to execute arbitrary code in the context of this contract account and manipulate the state of the contract account or execute actions on its behalf."
+        }
+      ]
+    },
+    {
+      "name": "rubixi.sol",
+      "path": "access_control/rubixi.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 61.695,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23,
+            24
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            140
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            156
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "simple_suicide.sol",
+      "path": "access_control/simple_suicide.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 3.793,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            12,
+            13
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-106",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            13
+          ],
+          "description": "Unprotected Selfdestruct: Any sender can cause the contract to self-destruct.\nAny sender can trigger execution of the SELFDESTRUCT instruction to destroy this contract account and withdraw its balance to an arbitrary address. Review the transaction trace generated for this issue and make sure that appropriate security controls are in place to prevent unrestricted access."
+        }
+      ]
+    },
+    {
+      "name": "unprotected0.sol",
+      "path": "access_control/unprotected0.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 6.972,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "wallet_02_refund_nosub.sol",
+      "path": "access_control/wallet_02_refund_nosub.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 67.272,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            36
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            36
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            36
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "wallet_03_wrong_constructor.sol",
+      "path": "access_control/wallet_03_wrong_constructor.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 32.42,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            19,
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            38
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            38
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "wallet_04_confused_sign.sol",
+      "path": "access_control/wallet_04_confused_sign.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 41.641,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            30
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            31
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "BECToken.sol",
+      "path": "arithmetic/BECToken.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 220.999,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            264
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_1.sol",
+      "path": "arithmetic/integer_overflow_1.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 7.855,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            14
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_add.sol",
+      "path": "arithmetic/integer_overflow_add.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 8.45,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_benign_1.sol",
+      "path": "arithmetic/integer_overflow_benign_1.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 4.387,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_mapping_sym_1.sol",
+      "path": "arithmetic/integer_overflow_mapping_sym_1.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 9.606,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            16
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            11
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            11
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_minimal.sol",
+      "path": "arithmetic/integer_overflow_minimal.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 5.943,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_mul.sol",
+      "path": "arithmetic/integer_overflow_mul.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 10.743,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_multitx_multifunc_feasible.sol",
+      "path": "arithmetic/integer_overflow_multitx_multifunc_feasible.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 11.929,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_multitx_onefunc_feasible.sol",
+      "path": "arithmetic/integer_overflow_multitx_onefunc_feasible.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 9.603,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            22
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "overflow_simple_add.sol",
+      "path": "arithmetic/overflow_simple_add.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 10.967,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            14
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "overflow_single_tx.sol",
+      "path": "arithmetic/overflow_single_tx.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 70.831,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            24
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            30
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            36
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            42
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            48
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            30
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            18
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "timelock.sol",
+      "path": "arithmetic/timelock.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 51.022,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            12
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-116",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            30
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            22
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "token.sol",
+      "path": "arithmetic/token.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 16.361,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            22
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "tokensalechallenge.sol",
+      "path": "arithmetic/tokensalechallenge.sol",
+      "pragma": "0.4.21",
+      "status": "success",
+      "duration_sec": 67.219,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            25
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            33
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "blackjack.sol",
+      "path": "bad_randomness/blackjack.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 92.473,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            19
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            21
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            91
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            133
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "etheraffle.sol",
+      "path": "bad_randomness/etheraffle.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 76.569,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            49
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            99
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            101
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            103
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            114
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            158
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "guess_the_random_number.sol",
+      "path": "bad_randomness/guess_the_random_number.sol",
+      "pragma": "0.4.21",
+      "status": "success",
+      "duration_sec": 55.194,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            15
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            26
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "lottery.sol",
+      "path": "bad_randomness/lottery.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 15.091,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            38
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            42
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            11
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-120",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            45
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.number environment variable.\nThe block.number environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        }
+      ]
+    },
+    {
+      "name": "lucky_doubler.sol",
+      "path": "bad_randomness/lucky_doubler.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 77.912,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            127,
+            128,
+            129,
+            130
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            132
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            33
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            11
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            60
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        }
+      ]
+    },
+    {
+      "name": "old_blockhash.sol",
+      "path": "bad_randomness/old_blockhash.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 66.544,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            35
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-120",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            33
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.number environment variable.\nThe block.number environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-120",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            38
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block hash of a previous block.\nThe block hash of a previous block is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            39
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            29
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "random_number_generator.sol",
+      "path": "bad_randomness/random_number_generator.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 3.925,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            12
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            18
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            20
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            22
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "smart_billions.sol",
+      "path": "bad_randomness/smart_billions.sol",
+      "pragma": "0.4.13",
+      "status": "success",
+      "duration_sec": 119.767,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            523
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            560
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            700
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            702
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            704
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            706
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            708
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            710
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            712
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            714
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            716
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            718
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            298
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            84
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "auction.sol",
+      "path": "denial_of_service/auction.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 27.201,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        }
+      ]
+    },
+    {
+      "name": "dos_address.sol",
+      "path": "denial_of_service/dos_address.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 6.331,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            16,
+            17,
+            18
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "dos_number.sol",
+      "path": "denial_of_service/dos_number.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 15.83,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "dos_simple.sol",
+      "path": "denial_of_service/dos_simple.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 5.616,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17,
+            18
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "list_dos.sol",
+      "path": "denial_of_service/list_dos.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 73.98,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            46
+          ],
+          "category": "denial_of_service"
+        },
+        {
+          "lines": [
+            48
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            35
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-116",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            35
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            90
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            31
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            82
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            82
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "send_loop.sol",
+      "path": "denial_of_service/send_loop.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 11.975,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-113",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Multiple Calls in a Single Transaction: Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they’re part of your own codebase)."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        }
+      ]
+    },
+    {
+      "name": "ERC20.sol",
+      "path": "front_running/ERC20.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 66.029,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            110
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            113
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "FindThisHash.sol",
+      "path": "front_running/FindThisHash.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 14.887,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "eth_tx_order_dependence_minimal.sol",
+      "path": "front_running/eth_tx_order_dependence_minimal.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 16.166,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            31
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            31
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            31
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "odds_and_evens.sol",
+      "path": "front_running/odds_and_evens.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 60.001,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            28
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            21
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            48
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            50
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            36
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            38
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            41
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            41
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "crypto_roulette.sol",
+      "path": "other/crypto_roulette.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 45.814,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            40,
+            41,
+            42
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            55
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-116",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            55
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        }
+      ]
+    },
+    {
+      "name": "name_registrar.sol",
+      "path": "other/name_registrar.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 10.086,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "open_address_lottery.sol",
+      "path": "other/open_address_lottery.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 65.247,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            91
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            93
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can underflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            94
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            95
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "etherstore.sol",
+      "path": "reentrancy/etherstore.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 31.571,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            13
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-116",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "State access after external call: Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            29
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        }
+      ]
+    },
+    {
+      "name": "modifier_reentrancy.sol",
+      "path": "reentrancy/modifier_reentrancy.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 31.573,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            15
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            42
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            21
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            47
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "State access after external call: Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        }
+      ]
+    },
+    {
+      "name": "reentrance.sol",
+      "path": "reentrancy/reentrance.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 65.219,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "State access after external call: Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        }
+      ]
+    },
+    {
+      "name": "reentrancy_dao.sol",
+      "path": "reentrancy/reentrancy_dao.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 28.434,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            18
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            18
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        }
+      ]
+    },
+    {
+      "name": "reentrancy_simple.sol",
+      "path": "reentrancy/reentrancy_simple.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 18.963,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        }
+      ]
+    },
+    {
+      "name": "simple_dao.sol",
+      "path": "reentrancy/simple_dao.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 36.398,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            19
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            9
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            19
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            19
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            19
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "State access after external call: Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "State access after external call: Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state."
+        }
+      ]
+    },
+    {
+      "name": "spank_chain_payment.sol",
+      "path": "reentrancy/spank_chain_payment.sol",
+      "pragma": "0.4.23",
+      "status": "timeout",
+      "duration_sec": 300,
+      "error": "Hard timeout after 300s",
+      "ground_truth": [
+        {
+          "lines": [
+            426
+          ],
+          "category": "reentrancy"
+        },
+        {
+          "lines": [
+            430
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "short_address_example.sol",
+      "path": "short_addresses/short_address_example.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 13.013,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "short_addresses"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            14
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            18
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "ether_lotto.sol",
+      "path": "time_manipulation/ether_lotto.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 19.366,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            43
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            33
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-116",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            46
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-113",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            52
+          ],
+          "description": "Multiple Calls in a Single Transaction: Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they’re part of your own codebase)."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            52
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        }
+      ]
+    },
+    {
+      "name": "governmental_survey.sol",
+      "path": "time_manipulation/governmental_survey.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 67.799,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            43
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            43
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            45
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            50
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        }
+      ]
+    },
+    {
+      "name": "roulette.sol",
+      "path": "time_manipulation/roulette.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 65.712,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "time_manipulation"
+        },
+        {
+          "lines": [
+            20
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-116",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            18
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-116",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            21
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            22
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            22
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        }
+      ]
+    },
+    {
+      "name": "timed_crowdsale.sol",
+      "path": "time_manipulation/timed_crowdsale.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 5.664,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            13
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "etherpot_lotto.sol",
+      "path": "unchecked_low_level_calls/etherpot_lotto.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 69.311,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            109
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            141
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            10
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-120",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            52
+          ],
+          "description": "Dependence on predictable environment variable: A control flow decision is made based on The block.number environment variable.\nThe block.number environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            73
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            73
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        },
+        {
+          "check": "SWC-101",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            73
+          ],
+          "description": "Integer Arithmetic Bugs: The arithmetic operator can overflow.\nIt is possible to cause an integer overflow or underflow in the arithmetic operation."
+        }
+      ]
+    },
+    {
+      "name": "king_of_the_ether_throne.sol",
+      "path": "unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 76.492,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            110
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            118
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            132
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            174
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            73
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            26
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            110
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            110
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            174
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-110",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            69
+          ],
+          "description": "Exception State: An assertion violation was triggered.\nIt is possible to trigger an assertion violation. Note that Solidity assert() statements should only be used to check invariants. Review the transaction trace generated for this issue and either make sure your program logic is correct, or use require() instead of assert() if your goal is to constrain user inputs or enforce preconditions. Remember to validate inputs from both callers (for instance, via passed arguments) and callees (for instance, via return values)."
+        }
+      ]
+    },
+    {
+      "name": "lotto.sol",
+      "path": "unchecked_low_level_calls/lotto.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 11.172,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            27
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        },
+        {
+          "check": "SWC-105",
+          "impact": "High",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "Unprotected Ether Withdrawal: Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds."
+        },
+        {
+          "check": "SWC-114",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Transaction Order Dependence: The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call"
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        }
+      ]
+    },
+    {
+      "name": "unchecked_return_value.sol",
+      "path": "unchecked_low_level_calls/unchecked_return_value.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 14.484,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            12
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-107",
+          "impact": "Low",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "External Call To User-Supplied Address: A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place."
+        },
+        {
+          "check": "SWC-104",
+          "impact": "Medium",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Unchecked return value from external call.: The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails."
+        }
+      ]
+    }
+  ]
+}

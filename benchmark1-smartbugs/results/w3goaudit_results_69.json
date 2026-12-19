@@ -1,0 +1,2180 @@
+{
+  "total_contracts": 69,
+  "stats": {
+    "success": 69,
+    "error": 0,
+    "timeout": 0
+  },
+  "total_duration_sec": 14.9,
+  "results": [
+    {
+      "name": "FibonacciBalance.sol",
+      "path": "access_control/FibonacciBalance.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 0.492,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            31
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            38
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "arbitrary_location_write_simple.sol",
+      "path": "access_control/arbitrary_location_write_simple.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.153,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "incorrect_constructor_name1.sol",
+      "path": "access_control/incorrect_constructor_name1.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.138,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "incorrect_constructor_name2.sol",
+      "path": "access_control/incorrect_constructor_name2.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.157,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "incorrect_constructor_name3.sol",
+      "path": "access_control/incorrect_constructor_name3.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.145,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "mapping_write.sol",
+      "path": "access_control/mapping_write.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.145,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "multiowned_vulnerable.sol",
+      "path": "access_control/multiowned_vulnerable.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 0.138,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            38
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "mycontract.sol",
+      "path": "access_control/mycontract.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.181,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "MEDIUM-TX-ORIGIN-AUTH",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            20
+          ],
+          "description": "tx.origin used for authentication: tx.origin is compared directly with a non-constant principal inside a conditional or require statement, i.e. it is used for authentication. This is a phishing attack vector — an attacker can trick the legitimate tx.origin into calling a malicious contract that then calls this function, bypassing the intended access control."
+        }
+      ]
+    },
+    {
+      "name": "parity_wallet_bug_1.sol",
+      "path": "access_control/parity_wallet_bug_1.sol",
+      "pragma": "0.4.9",
+      "status": "success",
+      "duration_sec": 0.47,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            223
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            437
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-ARBITRARY-LOW-LEVEL-CALL",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            245
+          ],
+          "description": "Arbitrary low-level call (user-controlled target and calldata): An unauthenticated entry point forwards a user-controlled address AND user-controlled calldata into a low-level `.call(...)`. The contract becomes a confused deputy: an attacker can make it call any function on any contract as `msg.sender == thisContract` — draining approvals granted to it, invoking privileged functions that trust it, or sweeping tokens it holds."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            279
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "parity_wallet_bug_2.sol",
+      "path": "access_control/parity_wallet_bug_2.sol",
+      "pragma": "0.4.9",
+      "status": "success",
+      "duration_sec": 0.418,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            226
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            233
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-ARBITRARY-LOW-LEVEL-CALL",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            249
+          ],
+          "description": "Arbitrary low-level call (user-controlled target and calldata): An unauthenticated entry point forwards a user-controlled address AND user-controlled calldata into a low-level `.call(...)`. The contract becomes a confused deputy: an attacker can make it call any function on any contract as `msg.sender == thisContract` — draining approvals granted to it, invoking privileged functions that trust it, or sweeping tokens it holds."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            285
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "phishable.sol",
+      "path": "access_control/phishable.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 0.189,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "MEDIUM-TX-ORIGIN-AUTH",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            20
+          ],
+          "description": "tx.origin used for authentication: tx.origin is compared directly with a non-constant principal inside a conditional or require statement, i.e. it is used for authentication. This is a phishing attack vector — an attacker can trick the legitimate tx.origin into calling a malicious contract that then calls this function, bypassing the intended access control."
+        }
+      ]
+    },
+    {
+      "name": "proxy.sol",
+      "path": "access_control/proxy.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.182,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            19
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "CRITICAL-DELEGATECALL-USER-INPUT",
+          "impact": "CRITICAL",
+          "confidence": "MEDIUM",
+          "lines": [
+            19
+          ],
+          "description": "Delegatecall to user-controlled address: A delegatecall is executed with a target address controlled by the caller, either through a function parameter or caller identity. An attacker can supply a malicious contract address as the target, which will execute arbitrary code in this contract's context and can drain funds or corrupt storage."
+        }
+      ]
+    },
+    {
+      "name": "rubixi.sol",
+      "path": "access_control/rubixi.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 0.238,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23,
+            24
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            74
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            74
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            85
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            85
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            95
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "MEDIUM-DIVIDE-BEFORE-MULTIPLY",
+          "impact": "MEDIUM",
+          "confidence": "LOW",
+          "lines": [
+            102
+          ],
+          "description": "Division before multiplication (precision loss): A division (`/`) is the LEFT operand of a multiplication (`*`) in the same expression — e.g. `(supply / n) * rate`. Solidity integer division truncates toward zero, so dividing first loses precision the multiplication cannot recover. The classical example is `(5 / 10) * 2 == 0`, whereas `(5 * 2) / 10 == 1`. In DeFi this typically manifests as zero-yield bugs, rounding-down rewards, or LP share-mint loss-of-precision exploits. Equivalent to Slither's divide-before-multiply detector. Overflow fallbacks that divide first only above a 1e30+ magnitude check are not reported."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            103
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            103
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "simple_suicide.sol",
+      "path": "access_control/simple_suicide.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 0.158,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            12,
+            13
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "CRITICAL-SELFDESTRUCT-UNPROTECTED",
+          "impact": "CRITICAL",
+          "confidence": "HIGH",
+          "lines": [
+            13
+          ],
+          "description": "Unprotected selfdestruct: A selfdestruct (assembly) operation is reachable from a public/external entry point without any access control modifier. An unauthorized caller could destroy the contract and steal all remaining ETH balance."
+        }
+      ]
+    },
+    {
+      "name": "unprotected0.sol",
+      "path": "access_control/unprotected0.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 0.147,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "wallet_02_refund_nosub.sol",
+      "path": "access_control/wallet_02_refund_nosub.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.145,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            36
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            30
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "wallet_03_wrong_constructor.sol",
+      "path": "access_control/wallet_03_wrong_constructor.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.171,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            19,
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            30
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "wallet_04_confused_sign.sol",
+      "path": "access_control/wallet_04_confused_sign.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.182,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            30
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            31
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "BECToken.sol",
+      "path": "arithmetic/BECToken.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 0.183,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            264
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_1.sol",
+      "path": "arithmetic/integer_overflow_1.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 0.13,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_add.sol",
+      "path": "arithmetic/integer_overflow_add.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 0.167,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_benign_1.sol",
+      "path": "arithmetic/integer_overflow_benign_1.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 0.17,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_mapping_sym_1.sol",
+      "path": "arithmetic/integer_overflow_mapping_sym_1.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 0.163,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            16
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-UNPROTECTED-INITIALIZER",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            16
+          ],
+          "description": "Unprotected initializer (anyone can become owner): A function named initialize / initialise / init / __init (any case) or `setup` (lowercase, as in Gnosis Safe; Foundry's `setUp` test hook is not an initializer) is callable externally without an access modifier or `initializer` guard, and it writes state. In upgradeable / proxy contracts the initialize function replaces the constructor and must be callable exactly once by the deployer. Without access control or an initializer guard, anyone can front-run the legitimate initialization and take ownership of the proxy. Equivalent to Slither's unprotected-upgrade detector."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_minimal.sol",
+      "path": "arithmetic/integer_overflow_minimal.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 0.179,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_mul.sol",
+      "path": "arithmetic/integer_overflow_mul.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 0.15,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_multitx_multifunc_feasible.sol",
+      "path": "arithmetic/integer_overflow_multitx_multifunc_feasible.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 0.204,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-UNPROTECTED-INITIALIZER",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            17
+          ],
+          "description": "Unprotected initializer (anyone can become owner): A function named initialize / initialise / init / __init (any case) or `setup` (lowercase, as in Gnosis Safe; Foundry's `setUp` test hook is not an initializer) is callable externally without an access modifier or `initializer` guard, and it writes state. In upgradeable / proxy contracts the initialize function replaces the constructor and must be callable exactly once by the deployer. Without access control or an initializer guard, anyone can front-run the legitimate initialization and take ownership of the proxy. Equivalent to Slither's unprotected-upgrade detector."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_multitx_onefunc_feasible.sol",
+      "path": "arithmetic/integer_overflow_multitx_onefunc_feasible.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 0.133,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "overflow_simple_add.sol",
+      "path": "arithmetic/overflow_simple_add.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.15,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "overflow_single_tx.sol",
+      "path": "arithmetic/overflow_single_tx.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 0.159,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            24
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            30
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            36
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            42
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            48
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "timelock.sol",
+      "path": "arithmetic/timelock.sol",
+      "pragma": "0.4.10",
+      "status": "success",
+      "duration_sec": 0.157,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "token.sol",
+      "path": "arithmetic/token.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 0.162,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "tokensalechallenge.sol",
+      "path": "arithmetic/tokensalechallenge.sol",
+      "pragma": "0.4.21",
+      "status": "success",
+      "duration_sec": 0.163,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            25
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            33
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "blackjack.sol",
+      "path": "bad_randomness/blackjack.sol",
+      "pragma": "0.4.9",
+      "status": "success",
+      "duration_sec": 0.243,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            19
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            21
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            170
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "etheraffle.sol",
+      "path": "bad_randomness/etheraffle.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 0.179,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            49
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            99
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            101
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            103
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            114
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            158
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            66
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "HIGH-WEAK-PRNG",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            99
+          ],
+          "description": "Weak randomness from block variables: A modulo (`%`) operation is applied to a value derived from `block.timestamp`, `block.number`, `block.difficulty` (a.k.a. `block.prevrandao` post-Merge), or `blockhash(...)`. These values are predictable or influenceable by block proposers, so any randomness derived from them is exploitable by an adversary willing to retry / re-propose. The `keccak256(abi.encodePacked( block.timestamp, ...))` wrapping does not add real entropy. Equivalent to Slither's weak-prng detector."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            150
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "CRITICAL-SELFDESTRUCT-UNPROTECTED",
+          "impact": "CRITICAL",
+          "confidence": "HIGH",
+          "lines": [
+            171
+          ],
+          "description": "Unprotected selfdestruct: A selfdestruct (assembly) operation is reachable from a public/external entry point without any access control modifier. An unauthorized caller could destroy the contract and steal all remaining ETH balance."
+        }
+      ]
+    },
+    {
+      "name": "guess_the_random_number.sol",
+      "path": "bad_randomness/guess_the_random_number.sol",
+      "pragma": "0.4.21",
+      "status": "success",
+      "duration_sec": 0.166,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            15
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "MEDIUM-DANGEROUS-STRICT-EQUALITY",
+          "impact": "MEDIUM",
+          "confidence": "MEDIUM",
+          "lines": [
+            19
+          ],
+          "description": "Dangerous strict equality on externally influenced balance: A strict equality (`==` or `!=`) is applied to a value that can be externally manipulated — most commonly `address(this).balance` or an ERC20 `balanceOf(...)` read. ETH balance can be force-incremented by a `selfdestruct(payable(victim))` from any external contract, defeating any `balance == X` guard. ERC20 balance can shift between blocks via transfers or rebasing. Logic that depends on EXACT balances is therefore brittle and exploitable. A caller-supplied value compared strictly with `block.timestamp` or `block.number` hands the block producer the same lever. Same-transaction deltas (`balanceOf(this) - before == amount`) and struct fields that are merely named `balance` or `timestamp` are not reported. Equivalent to Slither's incorrect-equality detector."
+        }
+      ]
+    },
+    {
+      "name": "lottery.sol",
+      "path": "bad_randomness/lottery.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 0.169,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            38
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            42
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-WEAK-PRNG",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            38
+          ],
+          "description": "Weak randomness from block variables: A modulo (`%`) operation is applied to a value derived from `block.timestamp`, `block.number`, `block.difficulty` (a.k.a. `block.prevrandao` post-Merge), or `blockhash(...)`. These values are predictable or influenceable by block proposers, so any randomness derived from them is exploitable by an adversary willing to retry / re-propose. The `keccak256(abi.encodePacked( block.timestamp, ...))` wrapping does not add real entropy. Equivalent to Slither's weak-prng detector."
+        },
+        {
+          "check": "CRITICAL-SELFDESTRUCT-UNPROTECTED",
+          "impact": "CRITICAL",
+          "confidence": "HIGH",
+          "lines": [
+            66
+          ],
+          "description": "Unprotected selfdestruct: A selfdestruct (assembly) operation is reachable from a public/external entry point without any access control modifier. An unauthorized caller could destroy the contract and steal all remaining ETH balance."
+        }
+      ]
+    },
+    {
+      "name": "lucky_doubler.sol",
+      "path": "bad_randomness/lucky_doubler.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 0.181,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            127,
+            128,
+            129,
+            130
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            132
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            60
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            60
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            74
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "old_blockhash.sol",
+      "path": "bad_randomness/old_blockhash.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.153,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            35
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "random_number_generator.sol",
+      "path": "bad_randomness/random_number_generator.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.13,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            12
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            18
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            20
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            22
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "smart_billions.sol",
+      "path": "bad_randomness/smart_billions.sol",
+      "pragma": "0.4.13",
+      "status": "success",
+      "duration_sec": 0.793,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            523
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            560
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            700
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            702
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            704
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            706
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            708
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            710
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            712
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            714
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            716
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            718
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-WEAK-PRNG",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            258
+          ],
+          "description": "Weak randomness from block variables: A modulo (`%`) operation is applied to a value derived from `block.timestamp`, `block.number`, `block.difficulty` (a.k.a. `block.prevrandao` post-Merge), or `blockhash(...)`. These values are predictable or influenceable by block proposers, so any randomness derived from them is exploitable by an adversary willing to retry / re-propose. The `keccak256(abi.encodePacked( block.timestamp, ...))` wrapping does not add real entropy. Equivalent to Slither's weak-prng detector."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            322
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            372
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            407
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-DIVIDE-BEFORE-MULTIPLY",
+          "impact": "MEDIUM",
+          "confidence": "LOW",
+          "lines": [
+            416
+          ],
+          "description": "Division before multiplication (precision loss): A division (`/`) is the LEFT operand of a multiplication (`*`) in the same expression — e.g. `(supply / n) * rate`. Solidity integer division truncates toward zero, so dividing first loses precision the multiplication cannot recover. The classical example is `(5 / 10) * 2 == 0`, whereas `(5 * 2) / 10 == 1`. In DeFi this typically manifests as zero-yield bugs, rounding-down rewards, or LP share-mint loss-of-precision exploits. Equivalent to Slither's divide-before-multiply detector. Overflow fallbacks that divide first only above a 1e30+ magnitude check are not reported."
+        },
+        {
+          "check": "HIGH-INCORRECT-EXP",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            484
+          ],
+          "description": "Suspicious use of ^ (bitwise XOR, likely meant **): A `^` operator is applied to plain value operands outside any bitwise context — e.g. `base ^ exp`, `2 ^ 8`, `10 ^ 18`. In Solidity `^` is bitwise XOR, not power: `2 ^ 8` evaluates to `10` (0b0010 XOR 0b1000), not `256`. Developers coming from Python / math notation routinely write this when they mean `**`. To stay precise we require BOTH operands to be simple values (identifier or decimal number — not a sub-expression, not a hex mask) AND the enclosing statement to contain no other bitwise/shift operator. That keeps real typos like `base ^ exp` while excluding genuine bit manipulation — `(a & b) + (a ^ b) / 2` (OpenZeppelin `Math.average`, has a `&` sibling), `(3 * denominator) ^ 2` (`Math.mulDiv` inverse seed, complex left operand), and `x ^ 0xFF` (hex mask). A `^` nested in another `^` (OpenZeppelin 5.1 branchless `Math.ternary`), a `^` on signed operands (a sign test; `**` takes an unsigned exponent), and a `^` with a named mask or flag constant are XOR by construction and are not reported."
+        },
+        {
+          "check": "HIGH-WEAK-PRNG",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            685
+          ],
+          "description": "Weak randomness from block variables: A modulo (`%`) operation is applied to a value derived from `block.timestamp`, `block.number`, `block.difficulty` (a.k.a. `block.prevrandao` post-Merge), or `blockhash(...)`. These values are predictable or influenceable by block proposers, so any randomness derived from them is exploitable by an adversary willing to retry / re-propose. The `keccak256(abi.encodePacked( block.timestamp, ...))` wrapping does not add real entropy. Equivalent to Slither's weak-prng detector."
+        }
+      ]
+    },
+    {
+      "name": "auction.sol",
+      "path": "denial_of_service/auction.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 0.152,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            23
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "dos_address.sol",
+      "path": "denial_of_service/dos_address.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.135,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            16,
+            17,
+            18
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "dos_number.sol",
+      "path": "denial_of_service/dos_number.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.167,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "dos_simple.sol",
+      "path": "denial_of_service/dos_simple.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.145,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17,
+            18
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "list_dos.sol",
+      "path": "denial_of_service/list_dos.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 0.249,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            46
+          ],
+          "category": "denial_of_service"
+        },
+        {
+          "lines": [
+            48
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            37
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            37
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "send_loop.sol",
+      "path": "denial_of_service/send_loop.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.164,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "ERC20.sol",
+      "path": "front_running/ERC20.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.194,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            110
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            113
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "FindThisHash.sol",
+      "path": "front_running/FindThisHash.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 0.141,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "eth_tx_order_dependence_minimal.sol",
+      "path": "front_running/eth_tx_order_dependence_minimal.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 0.144,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            31
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            23
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            31
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "odds_and_evens.sol",
+      "path": "front_running/odds_and_evens.sol",
+      "pragma": "0.4.2",
+      "status": "success",
+      "duration_sec": 0.148,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            28
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            38
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            38
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            50
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "crypto_roulette.sol",
+      "path": "other/crypto_roulette.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 0.136,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            40,
+            41,
+            42
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-WEAK-PRNG",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            34
+          ],
+          "description": "Weak randomness from block variables: A modulo (`%`) operation is applied to a value derived from `block.timestamp`, `block.number`, `block.difficulty` (a.k.a. `block.prevrandao` post-Merge), or `blockhash(...)`. These values are predictable or influenceable by block proposers, so any randomness derived from them is exploitable by an adversary willing to retry / re-propose. The `keccak256(abi.encodePacked( block.timestamp, ...))` wrapping does not add real entropy. Equivalent to Slither's weak-prng detector."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            47
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "CRITICAL-SELFDESTRUCT-UNPROTECTED",
+          "impact": "CRITICAL",
+          "confidence": "HIGH",
+          "lines": [
+            56
+          ],
+          "description": "Unprotected selfdestruct: A selfdestruct (assembly) operation is reachable from a public/external entry point without any access control modifier. An unauthorized caller could destroy the contract and steal all remaining ETH balance."
+        }
+      ]
+    },
+    {
+      "name": "name_registrar.sol",
+      "path": "other/name_registrar.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 0.133,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "open_address_lottery.sol",
+      "path": "other/open_address_lottery.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 0.17,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            91
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            60
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "etherstore.sol",
+      "path": "reentrancy/etherstore.sol",
+      "pragma": "0.4.10",
+      "status": "success",
+      "duration_sec": 0.229,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            27
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "modifier_reentrancy.sol",
+      "path": "reentrancy/modifier_reentrancy.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 0.258,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            15
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "reentrance.sol",
+      "path": "reentrancy/reentrance.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 0.218,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            24
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "reentrancy_dao.sol",
+      "path": "reentrancy/reentrancy_dao.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 0.235,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            18
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "reentrancy_simple.sol",
+      "path": "reentrancy/reentrancy_simple.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 0.251,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            24
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "simple_dao.sol",
+      "path": "reentrancy/simple_dao.sol",
+      "pragma": "0.4.2",
+      "status": "success",
+      "duration_sec": 0.192,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            19
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            19
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-LOWLEVEL-CALL",
+          "impact": "MEDIUM",
+          "confidence": "MEDIUM",
+          "lines": [
+            19
+          ],
+          "description": "Unchecked low-level call return value: A low-level `addr.call{value: ...}(data)` (or `addr.call(data)`) is invoked but its `(bool success, bytes memory)` result is discarded or captured without a proven check. Low-level calls do NOT revert on failure — they return `success = false`. An unchecked result silently absorbs failure; if state was updated before the call (claim flags, balances), the contract can leak funds or grant privileges that were never paid for. Equivalent to Slither's unchecked-lowlevel detector."
+        }
+      ]
+    },
+    {
+      "name": "spank_chain_payment.sol",
+      "path": "reentrancy/spank_chain_payment.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 0.764,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            426
+          ],
+          "category": "reentrancy"
+        },
+        {
+          "lines": [
+            430
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            426
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            534
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            798
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "short_address_example.sol",
+      "path": "short_addresses/short_address_example.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 0.198,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "short_addresses"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "ether_lotto.sol",
+      "path": "time_manipulation/ether_lotto.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 0.236,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            43
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-WEAK-PRNG",
+          "impact": "HIGH",
+          "confidence": "MEDIUM",
+          "lines": [
+            43
+          ],
+          "description": "Weak randomness from block variables: A modulo (`%`) operation is applied to a value derived from `block.timestamp`, `block.number`, `block.difficulty` (a.k.a. `block.prevrandao` post-Merge), or `blockhash(...)`. These values are predictable or influenceable by block proposers, so any randomness derived from them is exploitable by an adversary willing to retry / re-propose. The `keccak256(abi.encodePacked( block.timestamp, ...))` wrapping does not add real entropy. Equivalent to Slither's weak-prng detector."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            49
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        }
+      ]
+    },
+    {
+      "name": "governmental_survey.sol",
+      "path": "time_manipulation/governmental_survey.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 0.209,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            34
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            34
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "roulette.sol",
+      "path": "time_manipulation/roulette.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.176,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "time_manipulation"
+        },
+        {
+          "lines": [
+            20
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "timed_crowdsale.sol",
+      "path": "time_manipulation/timed_crowdsale.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.189,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            13
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "etherpot_lotto.sol",
+      "path": "unchecked_low_level_calls/etherpot_lotto.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 0.303,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            109
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            141
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            109
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            109
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            141
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            141
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "king_of_the_ether_throne.sol",
+      "path": "unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 0.227,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            110
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            118
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            132
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            174
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            110
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            110
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            174
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "lotto.sol",
+      "path": "unchecked_low_level_calls/lotto.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 0.23,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            27
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "HIGH-REENTRANCY-PATTERN",
+          "impact": "HIGH",
+          "confidence": "LOW",
+          "lines": [
+            20
+          ],
+          "description": "Potential reentrancy: state variable modification: Detects functions where external calls occur before state variable updates. Recursively traces through internal function calls to find external calls."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            20
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        },
+        {
+          "check": "MEDIUM-UNCHECKED-SEND",
+          "impact": "MEDIUM",
+          "confidence": "HIGH",
+          "lines": [
+            27
+          ],
+          "description": "Unchecked send() return value: A call to `addr.send(amount)` is made but its boolean return value is discarded or captured without a proven check. Unlike `.transfer()`, `.send()` does NOT revert on failure — it returns `false`. Ignoring that return value means a failed transfer is silently absorbed: caller state (balances, nonces, claim flags) may have already been updated, leaving funds stranded. Equivalent to Slither's unchecked-send detector."
+        }
+      ]
+    },
+    {
+      "name": "unchecked_return_value.sol",
+      "path": "unchecked_low_level_calls/unchecked_return_value.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 0.2,
+      "error": null,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "MEDIUM-UNCHECKED-LOWLEVEL-CALL",
+          "impact": "MEDIUM",
+          "confidence": "MEDIUM",
+          "lines": [
+            17
+          ],
+          "description": "Unchecked low-level call return value: A low-level `addr.call{value: ...}(data)` (or `addr.call(data)`) is invoked but its `(bool success, bytes memory)` result is discarded or captured without a proven check. Low-level calls do NOT revert on failure — they return `success = false`. An unchecked result silently absorbs failure; if state was updated before the call (claim flags, balances), the contract can leak funds or grant privileges that were never paid for. Equivalent to Slither's unchecked-lowlevel detector."
+        }
+      ]
+    }
+  ]
+}

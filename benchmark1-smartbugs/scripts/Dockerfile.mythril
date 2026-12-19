@@ -1,0 +1,4 @@
+FROM mythril/myth:latest
+USER root
+RUN sed -i 's/solc-bin\.ethereum\.org/binaries.soliditylang.org/g' /usr/local/lib/python3.10/site-packages/solcx/install.py
+ENV SOLCX_BINARY_PATH=/solcx_cache

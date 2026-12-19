@@ -1,0 +1,25 @@
+Level,Category,GT,TP,FP,FN,Precision,Recall,F1
+contract,access_control,18,18,5,0,0.7826,1.0000,0.8780
+contract,arithmetic,14,13,3,1,0.8125,0.9286,0.8667
+contract,bad_randomness,8,7,5,1,0.5833,0.8750,0.7000
+contract,denial_of_service,6,5,5,1,0.5000,0.8333,0.6250
+contract,front_running,4,3,1,1,0.7500,0.7500,0.7500
+contract,reentrancy,7,7,4,0,0.6364,1.0000,0.7778
+contract,short_addresses,1,0,0,1,0.0000,0.0000,0.0000
+contract,time_manipulation,4,2,0,2,1.0000,0.5000,0.6667
+contract,unchecked_low_level_calls,4,4,4,0,0.5000,1.0000,0.6667
+contract,other,3,3,0,0,1.0000,1.0000,1.0000
+contract,OVERALL (Micro),69,62,27,7,0.6966,0.8986,0.7848
+contract,OVERALL (Macro),69,62,27,7,0.6565,0.7887,0.6931
+line,access_control,21,16,13,5,0.5517,0.7619,0.6400
+line,arithmetic,22,14,4,8,0.7778,0.6364,0.7000
+line,bad_randomness,31,6,10,25,0.3750,0.1935,0.2553
+line,denial_of_service,7,3,7,4,0.3000,0.4286,0.3529
+line,front_running,7,3,1,4,0.7500,0.4286,0.5455
+line,reentrancy,8,5,8,3,0.3846,0.6250,0.4762
+line,short_addresses,1,0,0,1,0.0000,0.0000,0.0000
+line,time_manipulation,5,1,1,4,0.5000,0.2000,0.2857
+line,unchecked_low_level_calls,9,6,5,3,0.5455,0.6667,0.6000
+line,other,3,3,0,0,1.0000,1.0000,1.0000
+line,OVERALL (Micro),114,57,49,57,0.5377,0.5000,0.5182
+line,OVERALL (Macro),114,57,49,57,0.5185,0.4941,0.4856

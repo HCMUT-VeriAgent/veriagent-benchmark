@@ -1,0 +1,4611 @@
+{
+  "tool": "vanilla-llm-chat",
+  "model": "gpt-6.2-sol",
+  "base_url": "https://api.modelapi.vn/v1",
+  "total_contracts": 69,
+  "stats": {
+    "success": 69,
+    "error": 0,
+    "timeout": 0
+  },
+  "total_duration_sec": 593.7,
+  "token_usage": {
+    "input_tokens": 72463,
+    "output_tokens": 22193,
+    "cache_read_tokens": 0,
+    "total_tokens": 94656
+  },
+  "estimated_cost_usd": 0.366856,
+  "results": [
+    {
+      "name": "FibonacciBalance.sol",
+      "path": "access_control/FibonacciBalance.sol",
+      "blind_path": "dataset_icse69_blind/contract_01.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 12.361,
+      "error": null,
+      "tokens": {
+        "input_tokens": 768,
+        "output_tokens": 528,
+        "cache_read_tokens": 0,
+        "total_tokens": 1296
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            31
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            38
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            12,
+            36,
+            38,
+            45,
+            49,
+            50
+          ],
+          "description": "The unrestricted fallback delegates arbitrary calls to the library. The library's start variable shares storage slot 0 with fibonacciLibrary, so a delegated call to setStart can replace the library address and give an attacker control over code executed in the contract's context."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            26,
+            32
+          ],
+          "description": "withdraw has no authorization or entitlement check. Any caller can claim the next withdrawal for themselves whenever the contract can cover the payout."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            12,
+            16,
+            31,
+            45,
+            58,
+            59
+          ],
+          "description": "During delegatecall, the Fibonacci base cases read the library address from storage slot 0 instead of the configured start value of 3. This produces incorrect payouts and can make withdrawals revert for insufficient funds."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            27,
+            31,
+            60
+          ],
+          "description": "The recursive Fibonacci calculation uses exponentially more gas as the withdrawal counter increases. Once the next calculation exceeds the block gas limit, each withdrawal attempt reverts and rolls back the counter, leaving subsequent attempts stuck at the same value."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            32
+          ],
+          "description": "The payout multiplication is unchecked. If the delegated calculation produces a sufficiently large value, the amount wraps instead of reverting."
+        }
+      ]
+    },
+    {
+      "name": "arbitrary_location_write_simple.sol",
+      "path": "access_control/arbitrary_location_write_simple.sol",
+      "blind_path": "dataset_icse69_blind/contract_02.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 5.298,
+      "error": null,
+      "tokens": {
+        "input_tokens": 615,
+        "output_tokens": 169,
+        "cache_read_tokens": 0,
+        "total_tokens": 784
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            27,
+            28,
+            32,
+            33
+          ],
+          "description": "The nonnegative check on the unsigned array length is always true. Popping an empty array wraps its length to the maximum uint256 value, allowing out-of-bounds storage writes that can overwrite the owner and let an attacker withdraw the wallet's entire balance through Destroy."
+        },
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            21,
+            25,
+            31
+          ],
+          "description": "The bonus-code mutators lack authorization checks, allowing any caller to append, remove, or overwrite bonus codes."
+        }
+      ]
+    },
+    {
+      "name": "incorrect_constructor_name1.sol",
+      "path": "access_control/incorrect_constructor_name1.sol",
+      "blind_path": "dataset_icse69_blind/contract_03.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 6.342,
+      "error": null,
+      "tokens": {
+        "input_tokens": 525,
+        "output_tokens": 85,
+        "cache_read_tokens": 0,
+        "total_tokens": 610
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            20,
+            21,
+            23
+          ],
+          "description": "IamMissing is an unrestricted public function, not a constructor. Any caller can overwrite the owner address and gain permission to withdraw the contract's entire Ether balance."
+        }
+      ]
+    },
+    {
+      "name": "incorrect_constructor_name2.sol",
+      "path": "access_control/incorrect_constructor_name2.sol",
+      "blind_path": "dataset_icse69_blind/contract_04.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 3.271,
+      "error": null,
+      "tokens": {
+        "input_tokens": 517,
+        "output_tokens": 87,
+        "cache_read_tokens": 0,
+        "total_tokens": 604
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            18,
+            19,
+            21
+          ],
+          "description": "The public missing() function is not a constructor and has no access restriction. Any caller can replace the owner and gain permission to withdraw the contract's entire Ether balance."
+        }
+      ]
+    },
+    {
+      "name": "incorrect_constructor_name3.sol",
+      "path": "access_control/incorrect_constructor_name3.sol",
+      "blind_path": "dataset_icse69_blind/contract_05.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 3.346,
+      "error": null,
+      "tokens": {
+        "input_tokens": 517,
+        "output_tokens": 81,
+        "cache_read_tokens": 0,
+        "total_tokens": 598
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            17,
+            18,
+            20
+          ],
+          "description": "Constructor() is a public function, not the contract constructor. Any caller can overwrite the owner address and then withdraw the entire contract balance."
+        }
+      ]
+    },
+    {
+      "name": "mapping_write.sol",
+      "path": "access_control/mapping_write.sol",
+      "blind_path": "dataset_icse69_blind/contract_06.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 7.691,
+      "error": null,
+      "tokens": {
+        "input_tokens": 551,
+        "output_tokens": 256,
+        "cache_read_tokens": 0,
+        "total_tokens": 807
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            15,
+            17,
+            20
+          ],
+          "description": "Anyone can extend the array to a caller-chosen length and write at a caller-chosen index. Storage address arithmetic can wrap around, allowing a write to overwrite the owner and bypass withdrawal authorization."
+        },
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            12,
+            27
+          ],
+          "description": "The owner is never initialized and defaults to the zero address. Without storage corruption, no caller can pass the withdrawal check, so any Ether forcibly sent to the contract is locked."
+        }
+      ]
+    },
+    {
+      "name": "multiowned_vulnerable.sol",
+      "path": "access_control/multiowned_vulnerable.sol",
+      "blind_path": "dataset_icse69_blind/contract_07.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 6.457,
+      "error": null,
+      "tokens": {
+        "input_tokens": 721,
+        "output_tokens": 222,
+        "cache_read_tokens": 0,
+        "total_tokens": 943
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            38
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            38,
+            40
+          ],
+          "description": "newOwner lacks an ownership check, allowing any caller to grant themselves owner privileges and withdraw the entire contract balance. It also allows callers to overwrite existing ownership records."
+        },
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            47,
+            48,
+            49
+          ],
+          "description": "deleteOwner allows the root owner to remove its own ownership record. This disables the root address's administrative privileges and can leave the contract without an authorized owner if owner registration is restricted."
+        }
+      ]
+    },
+    {
+      "name": "mycontract.sol",
+      "path": "access_control/mycontract.sol",
+      "blind_path": "dataset_icse69_blind/contract_08.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 3.784,
+      "error": null,
+      "tokens": {
+        "input_tokens": 484,
+        "output_tokens": 83,
+        "cache_read_tokens": 0,
+        "total_tokens": 567
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Authorizing withdrawals with tx.origin instead of msg.sender allows an untrusted contract the owner interacts with to withdraw available ETH to an arbitrary recipient. Check msg.sender against owner instead."
+        }
+      ]
+    },
+    {
+      "name": "parity_wallet_bug_1.sol",
+      "path": "access_control/parity_wallet_bug_1.sol",
+      "blind_path": "dataset_icse69_blind/contract_09.sol",
+      "pragma": "0.4.9",
+      "status": "success",
+      "duration_sec": 22.021,
+      "error": null,
+      "tokens": {
+        "input_tokens": 4271,
+        "output_tokens": 1019,
+        "cache_read_tokens": 0,
+        "total_tokens": 5290
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            223
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            437
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            113,
+            115,
+            116,
+            122,
+            207,
+            208,
+            223,
+            224,
+            225,
+            437
+          ],
+          "description": "The wallet forwards calls to public initializers that lack authorization and one-time initialization guards. Any caller can register themselves as an owner, overwrite the signature threshold, or change the daily spending limit after deployment."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            113,
+            223,
+            229,
+            230,
+            456
+          ],
+          "description": "The shared implementation can be initialized directly by an unauthorized caller and then self-destructed. On chains where SELFDESTRUCT removes deployed code, this disables every wallet that delegates to that implementation and can permanently lock their funds."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            424,
+            437
+          ],
+          "description": "The constructor ignores initialization failure and does not verify that the implementation has code, so deployment can succeed without a usable owner configuration. The fallback also ignores delegated call failures, making reverted wallet operations appear successful."
+        },
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            122,
+            179,
+            180,
+            301,
+            313
+          ],
+          "description": "A zero signature threshold is accepted during initialization and threshold changes. The confirmation logic then allows any single owner to authorize operations intended to require multisignature approval."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            114,
+            117,
+            119,
+            120,
+            122,
+            141,
+            146,
+            148,
+            153,
+            161,
+            162,
+            179
+          ],
+          "description": "Owner initialization does not reject duplicates or zero addresses, and owner changes can assign a slot to the zero address. The recorded owner count can therefore exceed the number of distinct owners able to sign, making an otherwise accepted threshold impossible to meet."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            273,
+            299,
+            304,
+            305,
+            315,
+            364,
+            366,
+            367,
+            369,
+            370,
+            373
+          ],
+          "description": "An owner can grow the pending-operation index by confirming arbitrary hashes without corresponding transactions. Completed operations leave holes, and cleanup traverses the entire array, so owner and threshold changes can eventually exceed the block gas limit."
+        },
+        {
+          "check": "reentrancy",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            277,
+            279,
+            284,
+            315,
+            316
+          ],
+          "description": "A confirmed transaction remains stored while external code runs, even though its approval state has already been cleared. If a fresh quorum can be assembled during the callback, the same stored proposal can execute again before it is deleted."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            448,
+            452
+          ],
+          "description": "The wallet's confirmation and ownership queries return whether the delegatecall succeeded, not the boolean returned by the implementation. A successful call can therefore report a non-owner as an owner or an unconfirmed operation as confirmed."
+        }
+      ]
+    },
+    {
+      "name": "parity_wallet_bug_2.sol",
+      "path": "access_control/parity_wallet_bug_2.sol",
+      "blind_path": "dataset_icse69_blind/contract_10.sol",
+      "pragma": "0.4.9",
+      "status": "success",
+      "duration_sec": 23.102,
+      "error": null,
+      "tokens": {
+        "input_tokens": 3742,
+        "output_tokens": 1047,
+        "cache_read_tokens": 0,
+        "total_tokens": 4789
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            226
+          ],
+          "category": "access_control"
+        },
+        {
+          "lines": [
+            233
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            113,
+            115,
+            116,
+            122,
+            221,
+            226,
+            228,
+            233,
+            234
+          ],
+          "description": "Any caller can initialize an uninitialized deployment, register themselves as an owner, and choose a one-owner quorum. This gives the first caller control of the deployment, including access to self-destruct, and can affect dependent wallets if they rely on that deployment's code."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            122,
+            179,
+            180,
+            307,
+            319
+          ],
+          "description": "Initialization and quorum changes accept a threshold of zero. A zero threshold lets any registered owner independently approve operations intended to require multiple owners."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            114,
+            117,
+            119,
+            120,
+            122,
+            395
+          ],
+          "description": "Initialization does not verify that the quorum is attainable by distinct, nonzero owners. Duplicate or zero addresses inflate the reported owner count, and an excessive quorum can permanently block transfers and the administrative operations needed to recover."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            140,
+            141,
+            146,
+            148,
+            152,
+            153,
+            160,
+            161,
+            162,
+            338,
+            339
+          ],
+          "description": "Owner changes and additions accept the zero address, creating an owner slot that cannot sign. This can make the quorum unattainable, and owner compaction also treats the zero address as a vacant slot."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            279,
+            305,
+            310,
+            311,
+            321,
+            370,
+            372,
+            373,
+            376,
+            379
+          ],
+          "description": "Owners can grow the pending-operation index by confirming arbitrary hashes, and completed operations leave holes without reducing its length. The unbounded cleanup loop can eventually exceed the gas limit and block owner and quorum changes."
+        },
+        {
+          "check": "reentrancy",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            279,
+            280,
+            285,
+            289,
+            290,
+            321,
+            322
+          ],
+          "description": "The external call runs after the approval state is cleared but before the transaction is deleted. During the callback, authorized owner contracts can start a new confirmation round for the same transaction and execute it again if they supply a fresh quorum."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            246,
+            247,
+            252,
+            268,
+            275,
+            282,
+            283,
+            289,
+            290,
+            291
+          ],
+          "description": "Contract-creation requests invoke an empty function. The wallet emits a transaction event despite deploying nothing; the multisignature path also deletes the request and returns success."
+        }
+      ]
+    },
+    {
+      "name": "phishable.sol",
+      "path": "access_control/phishable.sol",
+      "blind_path": "dataset_icse69_blind/contract_11.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 3.511,
+      "error": null,
+      "tokens": {
+        "input_tokens": 491,
+        "output_tokens": 91,
+        "cache_read_tokens": 0,
+        "total_tokens": 582
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            20
+          ],
+          "description": "Authorizing withdrawals with tx.origin checks who started the transaction, not who called withdrawAll. An intermediary contract can pass this check in a transaction initiated by the owner and redirect the entire balance. Check msg.sender instead."
+        }
+      ]
+    },
+    {
+      "name": "proxy.sol",
+      "path": "access_control/proxy.sol",
+      "blind_path": "dataset_icse69_blind/contract_12.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 3.684,
+      "error": null,
+      "tokens": {
+        "input_tokens": 475,
+        "output_tokens": 96,
+        "cache_read_tokens": 0,
+        "total_tokens": 571
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            19
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            17,
+            19
+          ],
+          "description": "The public forward function does not check that the caller is the owner and delegatecalls a caller-chosen address. Any caller can execute code in the proxy's context, allowing them to overwrite its storage or transfer assets it holds."
+        }
+      ]
+    },
+    {
+      "name": "rubixi.sol",
+      "path": "access_control/rubixi.sol",
+      "blind_path": "dataset_icse69_blind/contract_13.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 20.067,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1760,
+        "output_tokens": 918,
+        "cache_read_tokens": 0,
+        "total_tokens": 2678
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            23,
+            24
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            10,
+            23,
+            24,
+            27,
+            28
+          ],
+          "description": "DynamicPyramid is not the constructor of Rubixi. It is publicly callable after deployment, allowing anyone to replace the owner and gain access to fee withdrawals and configuration changes."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            39,
+            40
+          ],
+          "description": "The fallback is not payable, so Ether-bearing calls revert before reaching the deposit logic. Participants cannot fund or join the payout queue as written."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            74,
+            76,
+            77
+          ],
+          "description": "If a participant transfer fails, the contract still deducts the payout from its internal balance and advances the queue. The participant is treated as paid and cannot retry."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            85,
+            86,
+            95,
+            96,
+            103,
+            104
+          ],
+          "description": "Fee withdrawals reduce or clear the recorded fees even if the Ether transfer fails, leaving the unpaid Ether unaccounted for."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            89,
+            90
+          ],
+          "description": "The unchecked conversion from whole ether to wei can overflow, causing the withdrawal to use a different amount than requested."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            85,
+            86,
+            91,
+            93
+          ],
+          "description": "A withdrawal request exceeding the recorded fees calls collectAllFees, which clears the fee balance. The following zero-balance check then reverts the entire withdrawal instead of paying out the available fees."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            72,
+            74,
+            77
+          ],
+          "description": "Payout processing has no per-transaction limit. If a deposit makes too many queued payouts affordable at once, the loop can exhaust the gas limit and revert the deposit."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            72
+          ],
+          "description": "The strict greater-than condition prevents the next payout when the internal balance exactly covers it, delaying payment until more funds arrive."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            61,
+            68,
+            113,
+            115
+          ],
+          "description": "Each accepted deposit would create a payout obligation greater than the amount it adds to the payout pool. The queue therefore depends on future deposits, and later participants may remain unpaid when deposits stop."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            51,
+            61,
+            68,
+            115,
+            121
+          ],
+          "description": "Deposits have no caller-specified minimum payout or maximum fee. The owner can change the multiplier or fee before a pending deposit executes, causing it to be accepted on worse terms."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            141,
+            157,
+            158,
+            159
+          ],
+          "description": "The next-payout query reverts when no participant is queued, and participantDetails incorrectly accepts an index equal to the array length before attempting an out-of-bounds read."
+        }
+      ]
+    },
+    {
+      "name": "simple_suicide.sol",
+      "path": "access_control/simple_suicide.sol",
+      "blind_path": "dataset_icse69_blind/contract_14.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 6.241,
+      "error": null,
+      "tokens": {
+        "input_tokens": 437,
+        "output_tokens": 94,
+        "cache_read_tokens": 0,
+        "total_tokens": 531
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            12,
+            13
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            12,
+            13
+          ],
+          "description": "The function has no caller authorization. Any caller can invoke it to transfer the contract's entire ETH balance to themselves and, on chains or in transactions where SELFDESTRUCT deletes the contract, remove its code and storage."
+        }
+      ]
+    },
+    {
+      "name": "unprotected0.sol",
+      "path": "access_control/unprotected0.sol",
+      "blind_path": "dataset_icse69_blind/contract_15.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 4.164,
+      "error": null,
+      "tokens": {
+        "input_tokens": 542,
+        "output_tokens": 77,
+        "cache_read_tokens": 0,
+        "total_tokens": 619
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            25,
+            26,
+            28
+          ],
+          "description": "The public changeOwner function does not enforce the onlyowner modifier, allowing any caller to overwrite the contract's owner."
+        }
+      ]
+    },
+    {
+      "name": "wallet_02_refund_nosub.sol",
+      "path": "access_control/wallet_02_refund_nosub.sol",
+      "blind_path": "dataset_icse69_blind/contract_16.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 6.886,
+      "error": null,
+      "tokens": {
+        "input_tokens": 630,
+        "output_tokens": 263,
+        "cache_read_tokens": 0,
+        "total_tokens": 893
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            36
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "other",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            34,
+            36
+          ],
+          "description": "Refunds do not clear the caller's recorded balance. A depositor can claim the same refund repeatedly, draining Ether owed to other depositors."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            42,
+            43
+          ],
+          "description": "The creator can transfer all wallet funds to any address without settling outstanding depositor balances, leaving users unable to withdraw their funds."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            30,
+            36
+          ],
+          "description": "Withdrawals and refunds can fail permanently for contract depositors whose receive logic reverts or requires more gas than transfer forwards. There is no option to direct payment to another address."
+        }
+      ]
+    },
+    {
+      "name": "wallet_03_wrong_constructor.sol",
+      "path": "access_control/wallet_03_wrong_constructor.sol",
+      "blind_path": "dataset_icse69_blind/contract_17.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 6.244,
+      "error": null,
+      "tokens": {
+        "input_tokens": 602,
+        "output_tokens": 230,
+        "cache_read_tokens": 0,
+        "total_tokens": 832
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            19,
+            20
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            19,
+            20,
+            37,
+            38
+          ],
+          "description": "Anyone can call initWallet at any time to overwrite the creator, then use migrateTo to transfer all wallet funds to an address they control."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            25,
+            29,
+            30,
+            38
+          ],
+          "description": "Migration transfers all Ether without clearing user balances or disabling the old wallet. If new deposits arrive after migration, holders of stale balances can withdraw those funds, leaving new depositors unable to recover their Ether."
+        }
+      ]
+    },
+    {
+      "name": "wallet_04_confused_sign.sol",
+      "path": "access_control/wallet_04_confused_sign.sol",
+      "blind_path": "dataset_icse69_blind/contract_18.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 5.807,
+      "error": null,
+      "tokens": {
+        "input_tokens": 603,
+        "output_tokens": 203,
+        "cache_read_tokens": 0,
+        "total_tokens": 806
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            30
+          ],
+          "category": "access_control"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            30,
+            31
+          ],
+          "description": "The withdrawal check is reversed: it permits withdrawals above the caller's recorded balance, including by callers who never deposited, and rejects legitimate partial withdrawals."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            30,
+            32
+          ],
+          "description": "When a withdrawal exceeds the caller's recorded balance, the unchecked subtraction underflows and records a large fictitious balance."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            37,
+            38,
+            39
+          ],
+          "description": "Migration transfers all Ether without migrating or clearing depositor balances or closing the old wallet. The old wallet retains claims that are no longer backed by funds."
+        }
+      ]
+    },
+    {
+      "name": "BECToken.sol",
+      "path": "arithmetic/BECToken.sol",
+      "blind_path": "dataset_icse69_blind/contract_19.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 7.911,
+      "error": null,
+      "tokens": {
+        "input_tokens": 2348,
+        "output_tokens": 260,
+        "cache_read_tokens": 0,
+        "total_tokens": 2608
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            264
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            264,
+            266,
+            268,
+            270
+          ],
+          "description": "The unchecked multiplication in batchTransfer can overflow, making the balance check and sender debit use a smaller total while each recipient still receives the full per-recipient amount. This can create token balances without a corresponding debit or increase in totalSupply."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            139
+          ],
+          "description": "Replacing a nonzero allowance lets the approved spender front-run the update to spend the old allowance, then spend the new allowance after the update confirms."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            270
+          ],
+          "description": "Unlike transfer and transferFrom, batchTransfer does not reject the zero address. Tokens credited there become unrecoverable without reducing totalSupply."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_1.sol",
+      "path": "arithmetic/integer_overflow_1.sol",
+      "blind_path": "dataset_icse69_blind/contract_20.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 5.011,
+      "error": null,
+      "tokens": {
+        "input_tokens": 472,
+        "output_tokens": 127,
+        "cache_read_tokens": 0,
+        "total_tokens": 599
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            14
+          ],
+          "description": "Unchecked addition allows sellerBalance to wrap to a smaller value when the sum exceeds the uint256 maximum."
+        },
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            12,
+            14
+          ],
+          "description": "The add function is public by default and has no authorization check, so any caller can increase sellerBalance by an arbitrary amount."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_add.sol",
+      "path": "arithmetic/integer_overflow_add.sol",
+      "blind_path": "dataset_icse69_blind/contract_21.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 3.376,
+      "error": null,
+      "tokens": {
+        "input_tokens": 453,
+        "output_tokens": 69,
+        "cache_read_tokens": 0,
+        "total_tokens": 522
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Unchecked addition can overflow and wrap the public counter to a lower value, violating its expected monotonicity."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_benign_1.sol",
+      "path": "arithmetic/integer_overflow_benign_1.sol",
+      "blind_path": "dataset_icse69_blind/contract_22.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 2.149,
+      "error": null,
+      "tokens": {
+        "input_tokens": 458,
+        "output_tokens": 12,
+        "cache_read_tokens": 0,
+        "total_tokens": 470
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": []
+    },
+    {
+      "name": "integer_overflow_mapping_sym_1.sol",
+      "path": "arithmetic/integer_overflow_mapping_sym_1.sol",
+      "blind_path": "dataset_icse69_blind/contract_23.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 4.258,
+      "error": null,
+      "tokens": {
+        "input_tokens": 460,
+        "output_tokens": 147,
+        "cache_read_tokens": 0,
+        "total_tokens": 607
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            16
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            16
+          ],
+          "description": "Subtracting more than the current value of map[k] wraps the result to a large uint256 value. Every unset key starts at zero, so any positive subtraction from an unset key underflows."
+        },
+        {
+          "check": "access_control",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            14,
+            16
+          ],
+          "description": "Any caller can modify the stored value at any key. The function neither restricts who may update an entry nor prevents repeated updates."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_minimal.sol",
+      "path": "arithmetic/integer_overflow_minimal.sol",
+      "blind_path": "dataset_icse69_blind/contract_24.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 3.823,
+      "error": null,
+      "tokens": {
+        "input_tokens": 453,
+        "output_tokens": 75,
+        "cache_read_tokens": 0,
+        "total_tokens": 528
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Subtracting an input greater than count causes unsigned integer underflow, wrapping the stored counter to a large value instead of rejecting the subtraction."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_mul.sol",
+      "path": "arithmetic/integer_overflow_mul.sol",
+      "blind_path": "dataset_icse69_blind/contract_25.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 4.296,
+      "error": null,
+      "tokens": {
+        "input_tokens": 453,
+        "output_tokens": 129,
+        "cache_read_tokens": 0,
+        "total_tokens": 582
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "Unchecked multiplication wraps modulo 2^256 on overflow, storing an incorrect value in count."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            15,
+            17
+          ],
+          "description": "Any caller can set the shared count to zero. Once zero, subsequent calls cannot restore it because multiplication by any input leaves it unchanged."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_multitx_multifunc_feasible.sol",
+      "path": "arithmetic/integer_overflow_multitx_multifunc_feasible.sol",
+      "blind_path": "dataset_icse69_blind/contract_26.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 4.501,
+      "error": null,
+      "tokens": {
+        "input_tokens": 512,
+        "output_tokens": 134,
+        "cache_read_tokens": 0,
+        "total_tokens": 646
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            25
+          ],
+          "description": "The unchecked subtraction wraps count to a large uint256 value when input exceeds the current count."
+        },
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            16,
+            17,
+            20,
+            25
+          ],
+          "description": "Anyone can initialize the contract, and once it is initialized, anyone can modify the shared counter. The initialization check does not authorize the caller."
+        }
+      ]
+    },
+    {
+      "name": "integer_overflow_multitx_onefunc_feasible.sol",
+      "path": "arithmetic/integer_overflow_multitx_onefunc_feasible.sol",
+      "blind_path": "dataset_icse69_blind/contract_27.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 3.993,
+      "error": null,
+      "tokens": {
+        "input_tokens": 498,
+        "output_tokens": 76,
+        "cache_read_tokens": 0,
+        "total_tokens": 574
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            22
+          ],
+          "description": "After initialization, subtracting an input greater than count causes an unsigned integer underflow, wrapping the counter to a large value instead of reverting."
+        }
+      ]
+    },
+    {
+      "name": "overflow_simple_add.sol",
+      "path": "arithmetic/overflow_simple_add.sol",
+      "blind_path": "dataset_icse69_blind/contract_28.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 5.087,
+      "error": null,
+      "tokens": {
+        "input_tokens": 443,
+        "output_tokens": 71,
+        "cache_read_tokens": 0,
+        "total_tokens": 514
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            14
+          ],
+          "description": "Unchecked addition can cause the public balance counter to wrap to a smaller value when the sum exceeds the uint256 maximum."
+        }
+      ]
+    },
+    {
+      "name": "overflow_single_tx.sol",
+      "path": "arithmetic/overflow_single_tx.sol",
+      "blind_path": "dataset_icse69_blind/contract_29.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 4.548,
+      "error": null,
+      "tokens": {
+        "input_tokens": 643,
+        "output_tokens": 153,
+        "cache_read_tokens": 0,
+        "total_tokens": 796
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            24
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            30
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            36
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            42
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            48
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            18
+          ],
+          "description": "Unchecked addition can overflow and store a lower value in count."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            24
+          ],
+          "description": "Unchecked multiplication can overflow and store a wrapped value in count."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            30
+          ],
+          "description": "Unchecked subtraction wraps to a large unsigned value when input exceeds count, corrupting the stored counter."
+        }
+      ]
+    },
+    {
+      "name": "timelock.sol",
+      "path": "arithmetic/timelock.sol",
+      "blind_path": "dataset_icse69_blind/contract_30.sol",
+      "pragma": "0.4.10",
+      "status": "success",
+      "duration_sec": 7.965,
+      "error": null,
+      "tokens": {
+        "input_tokens": 590,
+        "output_tokens": 295,
+        "cache_read_tokens": 0,
+        "total_tokens": 885
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            22
+          ],
+          "description": "Unchecked addition allows a caller to wrap their lock time to a past timestamp and withdraw before the required one-week lock expires."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "A new deposit, including a zero-value deposit, replaces the caller's existing lock with a timestamp one week from now. This can shorten a previously extended lock and allow the entire balance to be withdrawn before the prior deadline."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            30
+          ],
+          "description": "Withdrawals use transfer's fixed gas stipend. If the depositor is a contract whose receiving function reverts or requires more gas, the withdrawal reverts and there is no way to redirect the funds."
+        }
+      ]
+    },
+    {
+      "name": "token.sol",
+      "path": "arithmetic/token.sol",
+      "blind_path": "dataset_icse69_blind/contract_31.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 4.08,
+      "error": null,
+      "tokens": {
+        "input_tokens": 571,
+        "output_tokens": 101,
+        "cache_read_tokens": 0,
+        "total_tokens": 672
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            20,
+            22,
+            23
+          ],
+          "description": "The balance check is always true because an unsigned subtraction wraps on underflow and its result cannot be negative. A sender can transfer more than their balance, inflating token balances without increasing totalSupply. The unchecked recipient credit can also overflow."
+        }
+      ]
+    },
+    {
+      "name": "tokensalechallenge.sol",
+      "path": "arithmetic/tokensalechallenge.sol",
+      "blind_path": "dataset_icse69_blind/contract_32.sol",
+      "pragma": "0.4.21",
+      "status": "success",
+      "duration_sec": 3.488,
+      "error": null,
+      "tokens": {
+        "input_tokens": 614,
+        "output_tokens": 89,
+        "cache_read_tokens": 0,
+        "total_tokens": 703
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            25
+          ],
+          "category": "arithmetic"
+        },
+        {
+          "lines": [
+            33
+          ],
+          "category": "arithmetic"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            23,
+            25,
+            33
+          ],
+          "description": "The purchase price multiplication can overflow, allowing buyers to acquire tokens for less than their intended price. Those tokens can be redeemed for more Ether than was paid, draining the contract."
+        }
+      ]
+    },
+    {
+      "name": "blackjack.sol",
+      "path": "bad_randomness/blackjack.sol",
+      "blind_path": "dataset_icse69_blind/contract_33.sol",
+      "pragma": "0.4.9",
+      "status": "success",
+      "duration_sec": 14.491,
+      "error": null,
+      "tokens": {
+        "input_tokens": 3082,
+        "output_tokens": 642,
+        "cache_read_tokens": 0,
+        "total_tokens": 3724
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            19
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            21
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            17,
+            19,
+            21
+          ],
+          "description": "The current block's hash is always zero, so card draws depend only on the player address, card index, and block timestamp. Players can selectively commit favorable outcomes, and block producers can influence draws through transaction inclusion."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            105,
+            120,
+            122,
+            170,
+            183,
+            186,
+            223,
+            236,
+            240
+          ],
+          "description": "The contract accepts bets without reserving funds for outstanding payouts. If earlier settlements exhaust the bankroll, later wins or ties revert and can leave games unsettled until the contract is funded again."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            170,
+            183,
+            186,
+            223,
+            236,
+            240
+          ],
+          "description": "Settlement depends on the player's address accepting a gas-limited push payment. A smart-contract wallet that rejects the payment or needs more gas cannot complete a winning or tied game."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            109,
+            129,
+            138,
+            179,
+            183,
+            186,
+            199
+          ],
+          "description": "A player total of 21 is paid before the dealer finishes drawing because the payout branch runs before the finishGame check. The dealer is denied the chance to reach 21 and tie the hand."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            144,
+            146,
+            151
+          ],
+          "description": "The dealer draw loop counts every new ace as 11 and does not fall back to the lower total when the higher total busts. This can make the dealer stop drawing even though its best non-busting total is below 17."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            26,
+            39,
+            40,
+            181,
+            183,
+            186
+          ],
+          "description": "The blackjack bonus recognizes only one ten-valued rank. A two-card blackjack made with an ace and any of the other ten-valued ranks receives the ordinary payout instead of the bonus."
+        }
+      ]
+    },
+    {
+      "name": "etheraffle.sol",
+      "path": "bad_randomness/etheraffle.sol",
+      "blind_path": "dataset_icse69_blind/contract_34.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 8.745,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1664,
+        "output_tokens": 353,
+        "cache_read_tokens": 0,
+        "total_tokens": 2017
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            49
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            99
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            101
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            103
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            114
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            158
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            99,
+            101,
+            103,
+            104,
+            106
+          ],
+          "description": "Winner selection hashes public ticket data, the final buyer's address, and block values. The final buyer can influence the seed, and a block producer can influence the draw through the coinbase address and transaction ordering."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            87,
+            88,
+            121,
+            122
+          ],
+          "description": "If the winner or fee recipient cannot accept Ether via transfer, the entire final ticket purchase reverts, preventing the raffle from settling with that outcome."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            147,
+            148,
+            150
+          ],
+          "description": "A single contestant who cannot accept Ether via transfer can revert the entire cancellation, blocking refunds to all other contestants through endRaffle."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            169,
+            170,
+            171
+          ],
+          "description": "The fee recipient can sweep the entire contract balance at any time, including active ticket payments, without settling the raffle or refunding contestants."
+        }
+      ]
+    },
+    {
+      "name": "guess_the_random_number.sol",
+      "path": "bad_randomness/guess_the_random_number.sol",
+      "blind_path": "dataset_icse69_blind/contract_35.sol",
+      "pragma": "0.4.21",
+      "status": "success",
+      "duration_sec": 7.351,
+      "error": null,
+      "tokens": {
+        "input_tokens": 561,
+        "output_tokens": 229,
+        "cache_read_tokens": 0,
+        "total_tokens": 790
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            15
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            10,
+            15,
+            25,
+            26
+          ],
+          "description": "The winning answer is derived from public block data and stored in readable contract storage. A caller can determine it before guessing and claim the payout without taking a guessing risk."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            19,
+            23,
+            26
+          ],
+          "description": "Completion requires an exact zero balance, but successful guesses reduce the balance only in whole-ether increments. If a fractional amount of ether is forced into the contract, the remainder cannot be withdrawn and completion becomes impossible."
+        }
+      ]
+    },
+    {
+      "name": "lottery.sol",
+      "path": "bad_randomness/lottery.sol",
+      "blind_path": "dataset_icse69_blind/contract_36.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 8.925,
+      "error": null,
+      "tokens": {
+        "input_tokens": 759,
+        "output_tokens": 339,
+        "cache_read_tokens": 0,
+        "total_tokens": 1098
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            38
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            42
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "other",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            34
+          ],
+          "description": "makeBet is not payable, so calls that attach a nonzero Ether stake cannot place a bet."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            38
+          ],
+          "description": "The outcome is determined entirely by block-number parity. It is predictable for any given block, and block producers can choose whether to include a bet in a winning or losing block."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            34,
+            42,
+            57,
+            58
+          ],
+          "description": "Anyone can append zero-value bets. Because getBets emits an event for every stored bet in one transaction, the growing array can make the function exceed the block gas limit."
+        }
+      ]
+    },
+    {
+      "name": "lucky_doubler.sol",
+      "path": "bad_randomness/lucky_doubler.sol",
+      "blind_path": "dataset_icse69_blind/contract_37.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 18.675,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1791,
+        "output_tokens": 838,
+        "cache_read_tokens": 0,
+        "total_tokens": 2629
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            127,
+            128,
+            129,
+            130
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            132
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            53,
+            59,
+            64
+          ],
+          "description": "The fallback is not payable, so it rejects Ether transfers before reaching the deposit logic. Because it is the only entry point for deposits, users cannot join."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            94,
+            95,
+            127,
+            128,
+            129,
+            130,
+            132
+          ],
+          "description": "Payout selection uses the previous block hash, which is already known when transactions are ordered for the current block. Participants and block producers can predict the selected entry and influence payout selection through transaction timing or ordering."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            102,
+            103,
+            104,
+            106,
+            111,
+            116,
+            119
+          ],
+          "description": "A failed payout is recorded as successful and the recipient's entry is removed. The payout amount is deducted from the internal balance even though no Ether left the contract, so it can then be swept to the owner as fees."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            60,
+            61,
+            74,
+            116,
+            119
+          ],
+          "description": "Failed refunds are ignored. A rejected refund for an undersized deposit or an overpayment leaves the Ether outside the internal balance, allowing it to be swept to the owner as fees."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            116,
+            119
+          ],
+          "description": "The fee transfer ignores failure. If the owner cannot accept Ether via send, fees accumulate in the contract without a separate withdrawal function."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            92,
+            116,
+            148,
+            150
+          ],
+          "description": "The fee setter validates the current fee instead of the proposed fee. Setting a fee above 5 locks further fee changes, and a fee above 100 can cause unchecked underflow in deposit accounting and corrupt the fee calculation."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            94,
+            95,
+            98
+          ],
+          "description": "The payout check rejects an exactly funded payout. It also skips all payouts for that deposit if the selected entry is unaffordable, even when another pending entry could be paid."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            70,
+            87,
+            92,
+            98,
+            102
+          ],
+          "description": "Each deposit creates a payout obligation greater than the amount credited to the payout pool. The contract depends on later deposits to fund earlier entries, and if deposits stop, pending users have no way to withdraw their contributions."
+        }
+      ]
+    },
+    {
+      "name": "old_blockhash.sol",
+      "path": "bad_randomness/old_blockhash.sol",
+      "blind_path": "dataset_icse69_blind/contract_38.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 6.607,
+      "error": null,
+      "tokens": {
+        "input_tokens": 648,
+        "output_tokens": 228,
+        "cache_read_tokens": 0,
+        "total_tokens": 876
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            35
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            33,
+            35,
+            38,
+            39
+          ],
+          "description": "Settlement does not enforce the 256-block lookup window. An expired block hash returns zero, which the contract accepts as a winning result for a zero guess."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            33,
+            35,
+            37,
+            38,
+            39
+          ],
+          "description": "Settlement does not require an active paid guess. An unused entry has a zero block number and a zero guess, and once block zero is outside the lookup window, both values resolve to a match. Resetting only the block number also leaves a zero guess eligible for repeated payouts while funds remain."
+        }
+      ]
+    },
+    {
+      "name": "random_number_generator.sol",
+      "path": "bad_randomness/random_number_generator.sol",
+      "blind_path": "dataset_icse69_blind/contract_39.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 9.519,
+      "error": null,
+      "tokens": {
+        "input_tokens": 547,
+        "output_tokens": 311,
+        "cache_read_tokens": 0,
+        "total_tokens": 858
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            12
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            18
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            20
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            22
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            12,
+            18,
+            20,
+            22,
+            24
+          ],
+          "description": "The private salt is a publicly observable deployment timestamp, and the other inputs are public. The computed seed can refer to a future block or a block outside the 256-block lookup window, causing blockhash to return zero and any successful call to return 1. The function currently has no callers."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            12,
+            18
+          ],
+          "description": "If the deployment timestamp is divisible by 5, every call to random would revert because salt % 5 is zero."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            16,
+            24
+          ],
+          "description": "A max of zero causes division by zero at line 16. A max greater than salt * 100 makes x zero through integer truncation, causing division by zero at line 24."
+        }
+      ]
+    },
+    {
+      "name": "smart_billions.sol",
+      "path": "bad_randomness/smart_billions.sol",
+      "blind_path": "dataset_icse69_blind/contract_40.sol",
+      "pragma": "0.4.13",
+      "status": "success",
+      "duration_sec": 30.206,
+      "error": null,
+      "tokens": {
+        "input_tokens": 6791,
+        "output_tokens": 1384,
+        "cache_read_tokens": 0,
+        "total_tokens": 8175
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            523
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            560
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            700
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            702
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            704
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            706
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            708
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            710
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            712
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            714
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            716
+          ],
+          "category": "bad_randomness"
+        },
+        {
+          "lines": [
+            718
+          ],
+          "category": "bad_randomness"
+        }
+      ],
+      "findings": [
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            364,
+            439,
+            442,
+            443
+          ],
+          "description": "Disinvestment credits the caller's wallet without increasing the global wallet liability. Withdrawal then subtracts the full credit from the global total, understating other users' liabilities or wrapping the counter if it is too small."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            421,
+            422,
+            424,
+            425,
+            439,
+            442,
+            443
+          ],
+          "description": "Owner and animator bonus tokens are redeemable as principal even though their issuance does not increase invested principal. Aggregate redemptions can exceed the recorded investment balance, causing an unchecked underflow and creating claims beyond the principal reserve."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            483,
+            560,
+            561,
+            635,
+            659,
+            700,
+            702,
+            704,
+            706,
+            708,
+            710,
+            712,
+            714,
+            716,
+            718
+          ],
+          "description": "Bet settlement compares a publicly stored guess with only 24 bits of a future block hash. A block producer can bias the result by choosing which candidate block to publish or withhold, compromising both live and archived settlements."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            558,
+            565,
+            570,
+            682,
+            724,
+            725,
+            728,
+            729
+          ],
+          "description": "Archive slots initialized to 1 have the same epoch tag as valid first-epoch records. If a batch was never archived, settlement can accept placeholder bits as a real block hash and award an incorrect prize instead of recognizing the missing record."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            745,
+            747,
+            749,
+            750,
+            752,
+            753,
+            754
+          ],
+          "description": "Archive catch-up does not reliably align the starting block to the ten-block boundaries used for lookups. It can store hashes under the wrong block positions, causing bets to settle against unrelated block hashes."
+        },
+        {
+          "check": "other",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            318,
+            370,
+            378,
+            379,
+            380,
+            381,
+            493,
+            586
+          ],
+          "description": "Prizes are not limited to available or reserved funds, and the owner withdrawal check does not reserve funds for unsettled bets. A large prize can create an unfunded wallet claim whose holder receives only a partial payment and must wait before withdrawing again."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            441,
+            468
+          ],
+          "description": "Disinvestment deletes redeemed tokens without reducing totalSupply. The dividend calculation continues to count those burned tokens in its denominator, diluting payouts to remaining holders and leaving part of the dividends undistributed."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            636,
+            651,
+            656,
+            659
+          ],
+          "description": "The per-block wager cap checks the existing total rather than the total including the incoming wager. A bet can push the assigned block above the configured cap, increasing exposure beyond the intended limit."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            372,
+            382,
+            586
+          ],
+          "description": "Payouts use transfer and must succeed for settlement to complete. A recipient contract that rejects Ether or needs more than the transfer gas stipend cannot withdraw its wallet credit or settle a winning bet."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            54,
+            61,
+            88
+          ],
+          "description": "Transfers can credit the zero address, and transferFrom can credit the token contract itself despite direct transfers routing that destination to the owner. Tokens credited to either inaccessible balance can become permanently locked."
+        }
+      ]
+    },
+    {
+      "name": "auction.sol",
+      "path": "denial_of_service/auction.sol",
+      "blind_path": "dataset_icse69_blind/contract_41.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 4.088,
+      "error": null,
+      "tokens": {
+        "input_tokens": 525,
+        "output_tokens": 102,
+        "cache_read_tokens": 0,
+        "total_tokens": 627
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            20,
+            23
+          ],
+          "description": "Every higher bid requires an immediate refund to the current frontrunner. If the frontrunner is a contract that rejects the refund or cannot accept it within send's gas stipend, the new bid reverts and the auction can be permanently blocked."
+        }
+      ]
+    },
+    {
+      "name": "dos_address.sol",
+      "path": "denial_of_service/dos_address.sol",
+      "blind_path": "dataset_icse69_blind/contract_42.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 4.1,
+      "error": null,
+      "tokens": {
+        "input_tokens": 591,
+        "output_tokens": 108,
+        "cache_read_tokens": 0,
+        "total_tokens": 699
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            16,
+            17,
+            18
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            17,
+            18,
+            22,
+            23,
+            24
+          ],
+          "description": "Anyone can repeatedly append entries to the unbounded storage array. Clearing the array requires gas proportional to its length, so it can grow until the reset exceeds the block gas limit and reverts, preventing `win` from being set."
+        }
+      ]
+    },
+    {
+      "name": "dos_number.sol",
+      "path": "denial_of_service/dos_number.sol",
+      "blind_path": "dataset_icse69_blind/contract_43.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 6.409,
+      "error": null,
+      "tokens": {
+        "input_tokens": 652,
+        "output_tokens": 198,
+        "cache_read_tokens": 0,
+        "total_tokens": 850
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            14,
+            18,
+            20,
+            36
+          ],
+          "description": "Anyone can grow the storage array across multiple transactions. The physical reset in clearDOS must clear the entire array in one transaction, so it can become impossible once the cost exceeds the block gas limit. The logical reset in clear does not reduce the storage array's length."
+        },
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            26,
+            28,
+            32,
+            36,
+            37
+          ],
+          "description": "Neither reset function checks the caller's authority. Once numElements exceeds 1500, any caller can reset the shared logical count, causing future inserts to overwrite existing entries, or erase the backing array if gas permits."
+        }
+      ]
+    },
+    {
+      "name": "dos_simple.sol",
+      "path": "denial_of_service/dos_simple.sol",
+      "blind_path": "dataset_icse69_blind/contract_44.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 5.444,
+      "error": null,
+      "tokens": {
+        "input_tokens": 518,
+        "output_tokens": 185,
+        "cache_read_tokens": 0,
+        "total_tokens": 703
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17,
+            18
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            15,
+            17,
+            18,
+            23
+          ],
+          "description": "Each fill writes 350 storage entries and can grow the array to 1,750 entries before the next call must clear them all at once. If the reset exceeds the available transaction gas limit, it reverts and leaves the array unchanged, forcing every subsequent call down the same failing reset path."
+        }
+      ]
+    },
+    {
+      "name": "list_dos.sol",
+      "path": "denial_of_service/list_dos.sol",
+      "blind_path": "dataset_icse69_blind/contract_45.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 20.232,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1319,
+        "output_tokens": 906,
+        "cache_read_tokens": 0,
+        "total_tokens": 2225
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            46
+          ],
+          "category": "denial_of_service"
+        },
+        {
+          "lines": [
+            48
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            23,
+            31,
+            89,
+            106
+          ],
+          "description": "The constructor, lending function, fallback, and investment function are not payable. Calls that attach Ether revert, preventing the contract from accepting its intended initial funding, loans, or investments."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            35,
+            39,
+            43,
+            46
+          ],
+          "description": "If the deadline passes with no creditors, subtracting one from the empty array's length underflows and the array access reverts. The timestamp never updates, so subsequent lending calls remain stuck in the same failing branch."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            75,
+            76,
+            77
+          ],
+          "description": "A failed creditor payment is recorded as successful: the creditor's referral balance is debited and the payout cursor advances, leaving no way to retry the payment."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            37,
+            39,
+            40,
+            44,
+            46,
+            48
+          ],
+          "description": "The reset ignores failed refunds and payouts, then deletes the round's accounting. A failed refund or crash bonus can instead be swept to the elite, and a failed sweep leaves Ether unaccounted for in the next round."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            62,
+            70,
+            82,
+            83
+          ],
+          "description": "Fee transfers, referral rewards, and refunds for undersized loans can fail silently. The contract retains the Ether without recording a claim for the intended recipient."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            46,
+            48,
+            58,
+            59
+          ],
+          "description": "Resetting the round clears two storage arrays whose lengths grow with every accepted loan. If the cleanup exceeds the block gas limit, the reset cannot complete and the expired round blocks further lending."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            42,
+            46,
+            48,
+            69,
+            72,
+            76
+          ],
+          "description": "The reset erases outstanding creditor records without clearing their referral balances. Unpaid debt from previous rounds can therefore continue to qualify an address for referral rewards."
+        },
+        {
+          "check": "time_manipulation",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            35,
+            43,
+            56
+          ],
+          "description": "The block timestamp determines whether a call accepts a loan or triggers the crash. Near the deadline, a block producer's limited influence over the timestamp can affect which branch runs."
+        }
+      ]
+    },
+    {
+      "name": "send_loop.sol",
+      "path": "denial_of_service/send_loop.sol",
+      "blind_path": "dataset_icse69_blind/contract_46.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 5.134,
+      "error": null,
+      "tokens": {
+        "input_tokens": 570,
+        "output_tokens": 180,
+        "cache_read_tokens": 0,
+        "total_tokens": 750
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "denial_of_service"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            22,
+            24
+          ],
+          "description": "If either recipient rejects its transfer, even a zero-value transfer, refundAll reverts and rolls back the entire batch. There is no way to process the other recipient independently."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            13,
+            24
+          ],
+          "description": "The contract never credits the refunds mapping, so every transfer is for zero wei. Any Ether forcibly sent to the contract cannot be recovered."
+        }
+      ]
+    },
+    {
+      "name": "ERC20.sol",
+      "path": "front_running/ERC20.sol",
+      "blind_path": "dataset_icse69_blind/contract_47.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 8.494,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1291,
+        "output_tokens": 338,
+        "cache_read_tokens": 0,
+        "total_tokens": 1629
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            110
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            113
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            110,
+            113,
+            125
+          ],
+          "description": "Replacing a nonzero allowance allows the spender to use the old allowance before the approval is mined and then spend the new allowance as well."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            84,
+            86,
+            87
+          ],
+          "description": "The constructor credits the initial supply without recording it in _totalSupply, and the contract exposes no totalSupply() function. Integrations that rely on the standard ERC-20 supply query cannot retrieve the token supply."
+        }
+      ]
+    },
+    {
+      "name": "FindThisHash.sol",
+      "path": "front_running/FindThisHash.sol",
+      "blind_path": "dataset_icse69_blind/contract_48.sol",
+      "pragma": "0.4.22",
+      "status": "success",
+      "duration_sec": 5.726,
+      "error": null,
+      "tokens": {
+        "input_tokens": 516,
+        "output_tokens": 208,
+        "cache_read_tokens": 0,
+        "total_tokens": 724
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "front_running",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            14,
+            17,
+            18
+          ],
+          "description": "A pending solve transaction reveals the valid solution in its calldata. Another account can copy it and get its transaction included first, claiming the 1,000 ether reward instead of the original solver."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            17,
+            18
+          ],
+          "description": "The contract does not mark the reward as claimed. The same solution can trigger repeated 1,000 ether payouts as long as the contract has sufficient funds."
+        }
+      ]
+    },
+    {
+      "name": "eth_tx_order_dependence_minimal.sol",
+      "path": "front_running/eth_tx_order_dependence_minimal.sol",
+      "blind_path": "dataset_icse69_blind/contract_49.sol",
+      "pragma": "0.4.16",
+      "status": "success",
+      "duration_sec": 10.956,
+      "error": null,
+      "tokens": {
+        "input_tokens": 567,
+        "output_tokens": 417,
+        "cache_read_tokens": 0,
+        "total_tokens": 984
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            31
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            27,
+            29,
+            31
+          ],
+          "description": "Any caller can collect the reward by supplying a number below 10. The contract does not verify that the caller is entitled to the reward."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            28,
+            29,
+            31,
+            32
+          ],
+          "description": "A pending claim can be copied and executed first. The reward goes to whichever caller executes first, and that claim blocks all later claims."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            23,
+            24,
+            31
+          ],
+          "description": "The owner can lower the reward before a pending claim executes. The claim has no minimum payout check, so it can succeed for less than the claimant expected."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            19,
+            28,
+            31,
+            32
+          ],
+          "description": "A claim can succeed before any reward is funded because a zero-value transfer can succeed. This sets claimed permanently and prevents the owner from funding the reward."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            23
+          ],
+          "description": "Every reward update must transfer the previous reward to the owner, even when it is zero. If the owner is a contract that rejects the transfer, reward funding and updates revert."
+        }
+      ]
+    },
+    {
+      "name": "odds_and_evens.sol",
+      "path": "front_running/odds_and_evens.sol",
+      "blind_path": "dataset_icse69_blind/contract_50.sol",
+      "pragma": "0.4.2",
+      "status": "success",
+      "duration_sec": 8.082,
+      "error": null,
+      "tokens": {
+        "input_tokens": 715,
+        "output_tokens": 331,
+        "cache_read_tokens": 0,
+        "total_tokens": 1046
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "front_running"
+        },
+        {
+          "lines": [
+            28
+          ],
+          "category": "front_running"
+        }
+      ],
+      "findings": [
+        {
+          "check": "front_running",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            16,
+            28,
+            36,
+            37,
+            41
+          ],
+          "description": "The first player's number is public before the second player commits. The second player can choose a number that makes the sum odd and guarantees the payout, and can compete to take the second slot ahead of a pending transaction."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            49,
+            50
+          ],
+          "description": "The owner can withdraw the entire balance, including a player's stake in an unfinished round, leaving the contract unable to pay the winner."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            38,
+            41,
+            44,
+            45
+          ],
+          "description": "Both payout branches ignore the return value of send. If the transfer fails, the round still resets and the winner has no way to claim the unpaid winnings."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            50
+          ],
+          "description": "The owner's withdrawal ignores the return value of send, so it can report transaction success without transferring any funds."
+        }
+      ]
+    },
+    {
+      "name": "crypto_roulette.sol",
+      "path": "other/crypto_roulette.sol",
+      "blind_path": "dataset_icse69_blind/contract_51.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 11.617,
+      "error": null,
+      "tokens": {
+        "input_tokens": 751,
+        "output_tokens": 481,
+        "cache_read_tokens": 0,
+        "total_tokens": 1232
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            40,
+            41,
+            42
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": [
+        {
+          "check": "other",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            16,
+            17,
+            40,
+            41,
+            42,
+            45
+          ],
+          "description": "The uninitialized Game storage reference aliases slot zero. Assigning game.player overwrites secretNumber before the payout check, so the bet is compared against the caller's address rather than the roulette result. This prevents ordinary players from winning and leaves their stakes in the contract."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            16,
+            34
+          ],
+          "description": "The roulette result is derived from public block data and is readable in contract storage despite being private. If the payout logic is repaired, players could know the stored result before betting, and block producers could influence future results through the timestamp."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            34,
+            38
+          ],
+          "description": "The shuffle produces results from 1 through 20, but the contract accepts only guesses of 10 or less, including zero. Even if the storage corruption is fixed, no permitted bet can win when the result is 11 through 20."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            17,
+            27,
+            55,
+            56,
+            60
+          ],
+          "description": "lastPlayed starts at zero, so the one-day inactivity check does not enforce a waiting period after deployment. Before the first play, the owner can immediately use kill to withdraw any ether sent to the contract."
+        }
+      ]
+    },
+    {
+      "name": "name_registrar.sol",
+      "path": "other/name_registrar.sol",
+      "blind_path": "dataset_icse69_blind/contract_52.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 6.722,
+      "error": null,
+      "tokens": {
+        "input_tokens": 575,
+        "output_tokens": 225,
+        "cache_read_tokens": 0,
+        "total_tokens": 800
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            23
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            10,
+            23,
+            24,
+            30
+          ],
+          "description": "The uninitialized storage reference `newRecord` points to slot zero, which holds `unlocked`. Writing the caller-controlled name can set `unlocked` to true before the access check, allowing unauthorized registration."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            20,
+            27
+          ],
+          "description": "Registration does not check whether a name is already registered or whether the caller owns it. A caller who passes the lock check can overwrite an existing name's resolution address and redirect lookups."
+        }
+      ]
+    },
+    {
+      "name": "open_address_lottery.sol",
+      "path": "other/open_address_lottery.sol",
+      "blind_path": "dataset_icse69_blind/contract_53.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 7.549,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1084,
+        "output_tokens": 292,
+        "cache_read_tokens": 0,
+        "total_tokens": 1376
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            91
+          ],
+          "category": "other"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            35,
+            43,
+            53,
+            63,
+            64,
+            67,
+            69,
+            73,
+            92,
+            93,
+            94,
+            95
+          ],
+          "description": "Winning addresses are publicly identifiable before a wager is placed. The private seed is readable from on-chain storage, is derived from public inputs, and remains fixed between reseeds. The public lookup exposes the result directly, and participation checks it before any scheduled reseed. This allows selective wagering from winning addresses and can deplete the prize pool."
+        },
+        {
+          "check": "time_manipulation",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            43,
+            64,
+            73
+          ],
+          "description": "Initialization and periodic reseeding depend on the block timestamp. On networks where block producers have discretion over timestamps, they can bias the seed and change which addresses qualify for payouts."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            46,
+            47,
+            48,
+            100,
+            101,
+            102
+          ],
+          "description": "Below-minimum payments succeed without entering the lottery or refunding the sender, so users can lose funds without receiving an entry."
+        }
+      ]
+    },
+    {
+      "name": "etherstore.sol",
+      "path": "reentrancy/etherstore.sol",
+      "blind_path": "dataset_icse69_blind/contract_54.sol",
+      "pragma": "0.4.10",
+      "status": "success",
+      "duration_sec": 4.701,
+      "error": null,
+      "tokens": {
+        "input_tokens": 595,
+        "output_tokens": 148,
+        "cache_read_tokens": 0,
+        "total_tokens": 743
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "reentrancy",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            27,
+            28,
+            29
+          ],
+          "description": "The Ether transfer invokes recipient code before updating the balance and withdrawal timestamp. A recipient can reenter while both values are unchanged, bypassing the weekly cooldown and withdrawing more than its recorded balance."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            28
+          ],
+          "description": "The unchecked balance subtraction can underflow when nested withdrawals collectively exceed the recorded balance, leaving the account with an inflated balance."
+        }
+      ]
+    },
+    {
+      "name": "modifier_reentrancy.sol",
+      "path": "reentrancy/modifier_reentrancy.sol",
+      "blind_path": "dataset_icse69_blind/contract_55.sol",
+      "pragma": "0.4.24",
+      "status": "success",
+      "duration_sec": 6.038,
+      "error": null,
+      "tokens": {
+        "input_tokens": 703,
+        "output_tokens": 175,
+        "cache_read_tokens": 0,
+        "total_tokens": 878
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            15
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "reentrancy",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            15,
+            16,
+            21,
+            26
+          ],
+          "description": "airDrop checks that the caller's balance is zero, then calls the caller's supportsToken function before crediting the balance. The caller can reenter while its balance is still zero and receive multiple credits."
+        }
+      ]
+    },
+    {
+      "name": "reentrance.sol",
+      "path": "reentrancy/reentrance.sol",
+      "blind_path": "dataset_icse69_blind/contract_56.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 7.468,
+      "error": null,
+      "tokens": {
+        "input_tokens": 568,
+        "output_tokens": 287,
+        "cache_read_tokens": 0,
+        "total_tokens": 855
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "reentrancy",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            22,
+            24,
+            27
+          ],
+          "description": "The withdrawal sends Ether before debiting the caller's balance. A recipient contract can reenter while its balance is unchanged and withdraw more than it is owed, draining funds belonging to other users."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            24,
+            25,
+            27
+          ],
+          "description": "The low-level call's return value does not affect the balance update. If the Ether transfer fails, the caller's balance is still debited, leaving the caller unable to retry the withdrawal for that amount."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            22,
+            24,
+            27
+          ],
+          "description": "A reentrant withdrawal can reduce the balance after the outer call checks it. When the outer call resumes, the unchecked subtraction can underflow and record an inflated balance."
+        }
+      ]
+    },
+    {
+      "name": "reentrancy_dao.sol",
+      "path": "reentrancy/reentrancy_dao.sol",
+      "blind_path": "dataset_icse69_blind/contract_57.sol",
+      "pragma": "0.4.19",
+      "status": "success",
+      "duration_sec": 4.396,
+      "error": null,
+      "tokens": {
+        "input_tokens": 547,
+        "output_tokens": 91,
+        "cache_read_tokens": 0,
+        "total_tokens": 638
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "reentrancy",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            18,
+            20
+          ],
+          "description": "The withdrawal transfers Ether before clearing the caller's credit. A recipient contract can reenter while its credit is still nonzero, withdraw the same credit repeatedly, and drain other depositors' Ether."
+        }
+      ]
+    },
+    {
+      "name": "reentrancy_simple.sol",
+      "path": "reentrancy/reentrancy_simple.sol",
+      "blind_path": "dataset_icse69_blind/contract_58.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 3.577,
+      "error": null,
+      "tokens": {
+        "input_tokens": 541,
+        "output_tokens": 92,
+        "cache_read_tokens": 0,
+        "total_tokens": 633
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "reentrancy",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            24,
+            27
+          ],
+          "description": "The withdrawal sends Ether before clearing the caller's balance. A recipient contract can reenter the withdrawal function while its balance is still unchanged and withdraw more than it deposited, draining funds belonging to other users."
+        }
+      ]
+    },
+    {
+      "name": "simple_dao.sol",
+      "path": "reentrancy/simple_dao.sol",
+      "blind_path": "dataset_icse69_blind/contract_59.sol",
+      "pragma": "0.4.2",
+      "status": "success",
+      "duration_sec": 5.256,
+      "error": null,
+      "tokens": {
+        "input_tokens": 529,
+        "output_tokens": 155,
+        "cache_read_tokens": 0,
+        "total_tokens": 684
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            19
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "reentrancy",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            17,
+            19,
+            20
+          ],
+          "description": "The external call runs before the caller's credit is reduced. A recipient contract can reenter withdraw while its original credit is still recorded, withdrawing more than its balance and potentially draining the contract."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            19,
+            20
+          ],
+          "description": "The return value of the low-level call is ignored, so a failed Ether transfer still reduces the caller's credit without paying them."
+        }
+      ]
+    },
+    {
+      "name": "spank_chain_payment.sol",
+      "path": "reentrancy/spank_chain_payment.sol",
+      "blind_path": "dataset_icse69_blind/contract_60.sol",
+      "pragma": "0.4.23",
+      "status": "success",
+      "duration_sec": 52.588,
+      "error": null,
+      "tokens": {
+        "input_tokens": 9092,
+        "output_tokens": 2524,
+        "cache_read_tokens": 0,
+        "total_tokens": 11616
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            426
+          ],
+          "category": "reentrancy"
+        },
+        {
+          "lines": [
+            430
+          ],
+          "category": "reentrancy"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            421,
+            424,
+            426,
+            428,
+            430,
+            531,
+            534,
+            535,
+            539,
+            540
+          ],
+          "description": "Cooperative close pays out the channel but leaves its refund balances intact. Once the original opening deadline passes, the creator can claim those balances again through LCOpenTimeout, drawing from funds held for other channels."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            441,
+            442,
+            453,
+            454,
+            456,
+            531,
+            813
+          ],
+          "description": "joinChannel treats a finalized channel as an unjoined channel. Party I can reopen it with stale deposits and settlement state, allowing previously paid balances to be counted toward another payout."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            377,
+            643,
+            645,
+            646,
+            653,
+            673,
+            689,
+            720,
+            727,
+            732,
+            734,
+            737,
+            743
+          ],
+          "description": "Virtual channels are keyed globally and are not bound to the ledger channel that proved membership. A caller can settle or close a virtual channel against a different ledger channel, corrupting its balances or open-VC count and preventing settlement in the original channel."
+        },
+        {
+          "check": "other",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            391,
+            398,
+            471,
+            476,
+            477,
+            481,
+            486,
+            487
+          ],
+          "description": "The same address may occupy both party slots. An ETH deposit to that address then executes both branches and credits the same ETH twice, allowing a subsequent payout to consume pooled funds."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            509,
+            510,
+            562,
+            563,
+            682,
+            683,
+            769,
+            770
+          ],
+          "description": "Unchecked addition lets payout or settlement amounts wrap when summed. A wrapped total can pass the funding check even when the individual balances are not backed by the channel."
+        },
+        {
+          "check": "reentrancy",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            421,
+            426,
+            430,
+            436,
+            449,
+            453,
+            454,
+            456,
+            773,
+            774,
+            780,
+            781,
+            804,
+            808,
+            813
+          ],
+          "description": "The caller-selected token receives control before refund, join, and disputed-close transitions are finalized. Token callbacks can reenter while the old lifecycle checks still pass, repeating refunds or corrupting channel accounting."
+        },
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            69,
+            70,
+            84,
+            85,
+            87,
+            633,
+            640,
+            675,
+            677,
+            678,
+            682,
+            683,
+            707,
+            712,
+            720
+          ],
+          "description": "settleVC does not require an initialized virtual channel or a nonzero signer. Failed signature recovery can match the default zero address, and wrapped balance sums can pass the default zero-bond checks. The resulting timeout prevents legitimate initialization of that VC ID."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            421,
+            528,
+            529,
+            585,
+            586,
+            760,
+            761
+          ],
+          "description": "After a channel is joined, neither party has a unilateral exit unless it already holds a mutually signed state. A counterparty can join and then withhold its signature indefinitely, locking the escrow."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            562,
+            563,
+            591,
+            592,
+            593,
+            594,
+            772,
+            773,
+            774,
+            779,
+            780,
+            781
+          ],
+          "description": "Dispute updates compare new balances with the current base balances rather than a stable funding total, so an older state that reduces those balances can block a valid newer state. Disputed close adds all pending deposits whenever the recorded amount is below escrow without checking the resulting payout, allowing funds to be stranded or overpaid."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            506,
+            516,
+            528,
+            529,
+            531,
+            561,
+            589
+          ],
+          "description": "Cooperative close accepts a previously signed closing state without checking its sequence against the latest on-chain state. A stale close with matching deposit totals can finalize the channel after a newer state has been recorded."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            512,
+            514,
+            569,
+            571,
+            635,
+            636,
+            691,
+            693
+          ],
+          "description": "State signatures do not bind the verifying contract or chain. They can be replayed in another deployment or chain where the relevant identifiers, participants, and state checks match."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            534,
+            535,
+            798,
+            799
+          ],
+          "description": "Closing pushes ETH to both parties in one transaction, even when one payout is zero. A recipient that reverts or cannot accept ETH within the transfer stipend can block settlement for both parties."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            678,
+            689,
+            720,
+            729
+          ],
+          "description": "A virtual-channel update must strictly increase the recipient's ETH and token balances simultaneously, blocking valid updates that change only one asset. Conversely, updates are not rejected after the VC deadline, so a late update can reset it before finalization."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            732,
+            762
+          ],
+          "description": "Closing a virtual channel decrements the ledger's open-VC count without requiring it to be positive. A decrement at zero wraps the counter and blocks disputed ledger closure."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            411,
+            414,
+            597,
+            653,
+            720
+          ],
+          "description": "The creator controls an unbounded confirmation period used in unchecked timestamp additions. Deadlines can wrap into the past or be set so far in the future that settlement is effectively blocked."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            390,
+            397,
+            398,
+            441,
+            442,
+            445,
+            446,
+            449
+          ],
+          "description": "Channel IDs are available to the first creator and are not bound to an expected creator during joining. A front-runner can reserve a pending ID, designate the intended joiner, and cause a join that trusts only the ID to fund the wrong channel."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            422,
+            441,
+            442,
+            456
+          ],
+          "description": "Joining does not enforce the opening deadline. Party I can join after expiration and preempt the creator's refund by getting the join mined first."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            406,
+            407,
+            449,
+            450,
+            473,
+            474,
+            483,
+            484
+          ],
+          "description": "Token deposits credit the requested amount without checking the actual balance increase. Fee-on-transfer or nonconforming tokens can leave a channel undercollateralized, causing it to consume other channels' deposits of the same token or fail at payout."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            648,
+            649,
+            650,
+            651,
+            652,
+            738,
+            739,
+            741,
+            742,
+            744,
+            745,
+            747,
+            748
+          ],
+          "description": "Virtual-channel initialization does not verify that the starting balances sum to the bond for each asset. Closing can therefore credit amounts inconsistent with the reserved collateral and prevent ledger settlement."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            823,
+            824
+          ],
+          "description": "The Merkle proof loop starts at the second data word and skips the first sibling in a standard packed proof. Valid proofs in that format fail, preventing the corresponding virtual channels from settling."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            197,
+            200,
+            210,
+            253
+          ],
+          "description": "Both approval functions overwrite an existing allowance. A spender can spend the old allowance before the replacement is mined and then spend the new allowance as well."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            400,
+            401,
+            444,
+            445,
+            472,
+            473,
+            482,
+            483
+          ],
+          "description": "Creation and joining accept ETH when the declared ETH balance is zero, and token deposits also accept ETH. That ETH is not credited to the channel and cannot be recovered through its normal withdrawal paths."
+        }
+      ]
+    },
+    {
+      "name": "short_address_example.sol",
+      "path": "short_addresses/short_address_example.sol",
+      "blind_path": "dataset_icse69_blind/contract_61.sol",
+      "pragma": "0.4.11",
+      "status": "success",
+      "duration_sec": 10.234,
+      "error": null,
+      "tokens": {
+        "input_tokens": 574,
+        "output_tokens": 277,
+        "cache_read_tokens": 0,
+        "total_tokens": 851
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "short_addresses"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            15
+          ],
+          "description": "The constructor credits the entire initial supply to tx.origin. When a factory or smart wallet deploys the token, the supply goes to the account that initiated the transaction rather than the deploying contract or an explicitly designated recipient."
+        },
+        {
+          "check": "short_addresses",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            18
+          ],
+          "description": "sendCoin does not validate calldata length. If a caller submits a malformed transfer with a shortened address field, the decoded amount can differ from the intended amount."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            18,
+            21
+          ],
+          "description": "sendCoin accepts the zero address as a recipient, allowing an accidental transfer to permanently lock tokens."
+        }
+      ]
+    },
+    {
+      "name": "ether_lotto.sol",
+      "path": "time_manipulation/ether_lotto.sol",
+      "blind_path": "dataset_icse69_blind/contract_62.sol",
+      "pragma": "0.4.15",
+      "status": "success",
+      "duration_sec": 6.136,
+      "error": null,
+      "tokens": {
+        "input_tokens": 655,
+        "output_tokens": 181,
+        "cache_read_tokens": 0,
+        "total_tokens": 836
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            43
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            43,
+            46,
+            52
+          ],
+          "description": "The winning outcome depends solely on the block timestamp, so it is predictable during execution and identical for every play in the same block. Players can avoid losing outcomes, and block proposers can use their control over transaction ordering to capture an accumulated pot."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            28,
+            49
+          ],
+          "description": "If the bank is a contract that rejects the fee transfer or cannot accept it within the gas stipend, every winning play reverts. Losing plays can still add funds, but the pot cannot be paid out."
+        }
+      ]
+    },
+    {
+      "name": "governmental_survey.sol",
+      "path": "time_manipulation/governmental_survey.sol",
+      "blind_path": "dataset_icse69_blind/contract_63.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 15.37,
+      "error": null,
+      "tokens": {
+        "input_tokens": 733,
+        "output_tokens": 618,
+        "cache_read_tokens": 0,
+        "total_tokens": 1351
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            17,
+            19,
+            22,
+            23
+          ],
+          "description": "The constructor and invest function are not payable, but both require a positive Ether payment. The contract cannot be deployed through its intended funding path, and invest cannot accept deposits."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            34,
+            35,
+            37,
+            38,
+            39
+          ],
+          "description": "Both send return values are ignored. If a payout fails, the reset still clears the round, which can erase the winner's claim without paying the jackpot."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            13,
+            14,
+            31,
+            34,
+            37,
+            38,
+            39
+          ],
+          "description": "The deadline check permits a reset before the first investment or immediately after a previous reset. With no active investor, the jackpot payment goes to the zero address and can permanently burn the reserve."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            35
+          ],
+          "description": "If the balance after the jackpot payment is below 1 ether, the owner payout calculation underflows and attempts to send more Ether than the contract holds."
+        },
+        {
+          "check": "time_manipulation",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            27,
+            31
+          ],
+          "description": "The one-minute payout deadline depends on block timestamps, so a block producer's limited influence over timestamps can affect reset eligibility near the cutoff."
+        }
+      ]
+    },
+    {
+      "name": "roulette.sol",
+      "path": "time_manipulation/roulette.sol",
+      "blind_path": "dataset_icse69_blind/contract_64.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 5.298,
+      "error": null,
+      "tokens": {
+        "input_tokens": 509,
+        "output_tokens": 171,
+        "cache_read_tokens": 0,
+        "total_tokens": 680
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "time_manipulation"
+        },
+        {
+          "lines": [
+            20
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            21,
+            22
+          ],
+          "description": "The jackpot depends entirely on the block timestamp, which is predictable rather than random. A participant who can arrange for a wager to be included in a winning block can receive the entire contract balance without taking the intended gambling risk."
+        },
+        {
+          "check": "front_running",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            18,
+            20,
+            21,
+            22
+          ],
+          "description": "Only the first successful wager at a given block timestamp is accepted. In a winning block, a competing wager ordered first can take the jackpot and cause the original wager to revert."
+        }
+      ]
+    },
+    {
+      "name": "timed_crowdsale.sol",
+      "path": "time_manipulation/timed_crowdsale.sol",
+      "blind_path": "dataset_icse69_blind/contract_65.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 5.784,
+      "error": null,
+      "tokens": {
+        "input_tokens": 446,
+        "output_tokens": 95,
+        "cache_read_tokens": 0,
+        "total_tokens": 541
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            13
+          ],
+          "category": "time_manipulation"
+        }
+      ],
+      "findings": [
+        {
+          "check": "time_manipulation",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            13
+          ],
+          "description": "The sale status relies on a block timestamp rather than an exact wall-clock time. Near the cutoff, block producers may influence when the function first reports that the sale has finished, affecting callers that use it to enforce the deadline."
+        }
+      ]
+    },
+    {
+      "name": "etherpot_lotto.sol",
+      "path": "unchecked_low_level_calls/etherpot_lotto.sol",
+      "blind_path": "dataset_icse69_blind/contract_66.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 19.084,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1646,
+        "output_tokens": 852,
+        "cache_read_tokens": 0,
+        "total_tokens": 2498
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            109
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            141
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            131,
+            135
+          ],
+          "description": "The ticket-purchase fallback is not payable, so it cannot accept the ether required to buy tickets."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            57,
+            64,
+            70,
+            109,
+            146,
+            153,
+            154
+          ],
+          "description": "Each purchase increments the round-wide ticket count twice but credits the buyer only once. Half the possible draw indices therefore match no buyer, causing the payout to be sent to the zero address."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            52,
+            56,
+            57,
+            98,
+            116
+          ],
+          "description": "The contract accepts cash-outs in the decision block itself and after its hash expires. In either case, blockhash returns zero, making the first buyer the deterministic winner."
+        },
+        {
+          "check": "bad_randomness",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            56,
+            57,
+            116
+          ],
+          "description": "The draw relies solely on a block hash, which the decision block's producer can bias by choosing which valid block to publish."
+        },
+        {
+          "check": "denial_of_service",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            62,
+            105,
+            149,
+            150
+          ],
+          "description": "Winner selection scans a buyer list with no size limit. If finding the winner requires more gas than a block permits, the subpot cannot be paid."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            109,
+            111
+          ],
+          "description": "The payout is marked as cashed even if the ether transfer fails, leaving the winner unable to retry and the prize locked in the contract."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            139,
+            141
+          ],
+          "description": "The remainder refund ignores transfer failure, so a buyer can lose the excess payment without receiving tickets for it."
+        },
+        {
+          "check": "other",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            135,
+            137
+          ],
+          "description": "The purchase logic returns without refunding payments below the ticket price or issuing any tickets."
+        },
+        {
+          "check": "arithmetic",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            86,
+            106,
+            109
+          ],
+          "description": "When the pot is not evenly divisible by the number of subpots, integer division leaves a remainder with no withdrawal path."
+        }
+      ]
+    },
+    {
+      "name": "king_of_the_ether_throne.sol",
+      "path": "unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "blind_path": "dataset_icse69_blind/contract_67.sol",
+      "pragma": "0.4.0",
+      "status": "success",
+      "duration_sec": 13.405,
+      "error": null,
+      "tokens": {
+        "input_tokens": 1602,
+        "output_tokens": 592,
+        "cache_read_tokens": 0,
+        "total_tokens": 2194
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            110
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            118
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            132
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            174
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "denial_of_service",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            98,
+            103
+          ],
+          "description": "Neither the fallback nor claimThrone is payable. Both reject transactions carrying Ether, so no caller can pay the initial claim price and the throne cannot be claimed."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            110,
+            111,
+            118,
+            119
+          ],
+          "description": "If the entry points are made payable, a failed refund would leave an underpayment or overpayment in the contract without recording any amount owed to the claimant."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            132,
+            138,
+            139,
+            174
+          ],
+          "description": "If paid claims are enabled, a failed compensation transfer would not stop the monarch from being replaced. The contract records no debt to the displaced monarch, and the wizard can sweep the retained compensation."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            174
+          ],
+          "description": "A failed commission withdrawal is silently ignored. The transaction can report success even though no Ether was transferred."
+        },
+        {
+          "check": "access_control",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            178,
+            179
+          ],
+          "description": "Transferring ownership to the zero address permanently disables wizard-only operations, including commission withdrawals and future ownership transfers."
+        }
+      ]
+    },
+    {
+      "name": "lotto.sol",
+      "path": "unchecked_low_level_calls/lotto.sol",
+      "blind_path": "dataset_icse69_blind/contract_68.sol",
+      "pragma": "0.4.18",
+      "status": "success",
+      "duration_sec": 6.964,
+      "error": null,
+      "tokens": {
+        "input_tokens": 525,
+        "output_tokens": 269,
+        "cache_read_tokens": 0,
+        "total_tokens": 794
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "unchecked_low_level_calls"
+        },
+        {
+          "lines": [
+            27
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "access_control",
+          "impact": "high",
+          "confidence": null,
+          "lines": [
+            24,
+            25,
+            27
+          ],
+          "description": "Once payedOut is true, any caller can withdraw the entire remaining balance. The function does not restrict withdrawals to an authorized recipient."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            20,
+            21
+          ],
+          "description": "The contract ignores the return value of send and marks the payout complete even if the transfer fails. This blocks payout retries and unlocks leftover withdrawals without a successful payout."
+        },
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            27
+          ],
+          "description": "The withdrawal ignores the return value of send, so it can return successfully without transferring any Ether."
+        },
+        {
+          "check": "other",
+          "impact": "medium",
+          "confidence": null,
+          "lines": [
+            12,
+            13,
+            20,
+            21
+          ],
+          "description": "The winner and prize amount are never initialized or assigned. The payout can therefore be marked complete after a zero-value send to the zero address."
+        }
+      ]
+    },
+    {
+      "name": "unchecked_return_value.sol",
+      "path": "unchecked_low_level_calls/unchecked_return_value.sol",
+      "blind_path": "dataset_icse69_blind/contract_69.sol",
+      "pragma": "0.4.25",
+      "status": "success",
+      "duration_sec": 3.569,
+      "error": null,
+      "tokens": {
+        "input_tokens": 462,
+        "output_tokens": 84,
+        "cache_read_tokens": 0,
+        "total_tokens": 546
+      },
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "unchecked_low_level_calls"
+        }
+      ],
+      "findings": [
+        {
+          "check": "unchecked_low_level_calls",
+          "impact": "low",
+          "confidence": null,
+          "lines": [
+            17
+          ],
+          "description": "The low-level call's return value is ignored. If the callee reverts or the call otherwise fails, callnotchecked can still return normally, masking the failure."
+        }
+      ]
+    }
+  ]
+}
